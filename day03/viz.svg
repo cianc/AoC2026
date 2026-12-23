@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 292" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="t d"><title id="t">One tilted square, found from each of its four sides</title><desc id="d">Four copies of the same tilted square ABCD. Starting from A to B, B to C, C to D or D to A builds the same square, so it is found four times.</desc>
+<defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1f5fbf"/></marker></defs><rect width="800" height="292" rx="14" fill="#f7f8fa"/>
+<rect x="16" y="16" width="186" height="218" rx="10" fill="#fff" stroke="#d5dae3"/>
+<circle cx="46.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="88.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="130.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="172.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="46.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="88.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="130.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="172.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="46.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="88.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="130.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="172.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="46.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="88.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="130.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="172.0" cy="170" r="2" fill="#98a1b2"/>
+<polygon points="88,44 172,86 130,170 46,128" fill="#dff2e6" stroke="#17703f" stroke-width="2"/>
+<line x1="99.6" y1="49.8" x2="158.6" y2="79.3" stroke="#1f5fbf" stroke-width="5" marker-end="url(#h)"/>
+<circle cx="88.0" cy="44" r="12" fill="#1a2230"/><text x="88.0" y="49" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<circle cx="172.0" cy="86" r="12" fill="#1a2230"/><text x="172.0" y="91" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<circle cx="130.0" cy="170" r="12" fill="#1a2230"/><text x="130.0" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<circle cx="46.0" cy="128" r="12" fill="#1a2230"/><text x="46.0" y="133" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<text x="109" y="203" font-size="16" font-weight="700" fill="#1a2230" text-anchor="middle">A → B</text><text x="109" y="223" font-size="14" fill="#566074" text-anchor="middle">step (1, 2)</text>
+<rect x="210" y="16" width="186" height="218" rx="10" fill="#fff" stroke="#d5dae3"/>
+<circle cx="240.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="282.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="324.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="366.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="240.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="282.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="324.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="366.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="240.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="282.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="324.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="366.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="240.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="282.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="324.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="366.0" cy="170" r="2" fill="#98a1b2"/>
+<polygon points="366,86 324,170 240,128 282,44" fill="#dff2e6" stroke="#17703f" stroke-width="2"/>
+<line x1="360.2" y1="97.6" x2="330.7" y2="156.6" stroke="#1f5fbf" stroke-width="5" marker-end="url(#h)"/>
+<circle cx="282.0" cy="44" r="12" fill="#1a2230"/><text x="282.0" y="49" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<circle cx="366.0" cy="86" r="12" fill="#1a2230"/><text x="366.0" y="91" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<circle cx="324.0" cy="170" r="12" fill="#1a2230"/><text x="324.0" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<circle cx="240.0" cy="128" r="12" fill="#1a2230"/><text x="240.0" y="133" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<text x="303" y="203" font-size="16" font-weight="700" fill="#1a2230" text-anchor="middle">B → C</text><text x="303" y="223" font-size="14" fill="#566074" text-anchor="middle">step (2, −1)</text>
+<rect x="404" y="16" width="186" height="218" rx="10" fill="#fff" stroke="#d5dae3"/>
+<circle cx="434.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="476.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="518.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="560.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="434.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="476.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="518.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="560.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="434.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="476.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="518.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="560.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="434.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="476.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="518.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="560.0" cy="170" r="2" fill="#98a1b2"/>
+<polygon points="518,170 434,128 476,44 560,86" fill="#dff2e6" stroke="#17703f" stroke-width="2"/>
+<line x1="506.4" y1="164.2" x2="447.4" y2="134.7" stroke="#1f5fbf" stroke-width="5" marker-end="url(#h)"/>
+<circle cx="476.0" cy="44" r="12" fill="#1a2230"/><text x="476.0" y="49" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<circle cx="560.0" cy="86" r="12" fill="#1a2230"/><text x="560.0" y="91" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<circle cx="518.0" cy="170" r="12" fill="#1a2230"/><text x="518.0" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<circle cx="434.0" cy="128" r="12" fill="#1a2230"/><text x="434.0" y="133" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<text x="497" y="203" font-size="16" font-weight="700" fill="#1a2230" text-anchor="middle">C → D</text><text x="497" y="223" font-size="14" fill="#566074" text-anchor="middle">step (−1, −2)</text>
+<rect x="598" y="16" width="186" height="218" rx="10" fill="#fff" stroke="#d5dae3"/>
+<circle cx="628.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="670.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="712.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="754.0" cy="44" r="2" fill="#98a1b2"/>
+<circle cx="628.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="670.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="712.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="754.0" cy="86" r="2" fill="#98a1b2"/>
+<circle cx="628.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="670.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="712.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="754.0" cy="128" r="2" fill="#98a1b2"/>
+<circle cx="628.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="670.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="712.0" cy="170" r="2" fill="#98a1b2"/>
+<circle cx="754.0" cy="170" r="2" fill="#98a1b2"/>
+<polygon points="628,128 670,44 754,86 712,170" fill="#dff2e6" stroke="#17703f" stroke-width="2"/>
+<line x1="633.8" y1="116.4" x2="663.3" y2="57.4" stroke="#1f5fbf" stroke-width="5" marker-end="url(#h)"/>
+<circle cx="670.0" cy="44" r="12" fill="#1a2230"/><text x="670.0" y="49" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<circle cx="754.0" cy="86" r="12" fill="#1a2230"/><text x="754.0" y="91" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+<circle cx="712.0" cy="170" r="12" fill="#1a2230"/><text x="712.0" y="175" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+<circle cx="628.0" cy="128" r="12" fill="#1a2230"/><text x="628.0" y="133" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<text x="691" y="203" font-size="16" font-weight="700" fill="#1a2230" text-anchor="middle">D → A</text><text x="691" y="223" font-size="14" fill="#566074" text-anchor="middle">step (−2, 1)</text>
+<text x="400" y="268" font-size="17" font-weight="700" fill="#17703f" text-anchor="middle">The same square every time, so 4 finds ÷ 4 = 1 square</text></svg>
