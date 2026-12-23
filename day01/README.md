@@ -1,6 +1,6 @@
 # Day 1: Dusty Shed
 
-[Puzzle](https://adventofcode.com/2026/day/1) · [Solution](solution.py) · [Tests](test_solution.py) · [Visualisation](viz.html) (download it and open it in a browser)
+[Puzzle](https://adventofcode.com/2026/day/1) · [Solution](solution.py) · [Tests](test_solution.py) · [Visualisation](https://cianc.github.io/AoC2026/day01/viz.html)
 
 **Spoilers below.**
 

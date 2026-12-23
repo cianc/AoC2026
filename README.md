@@ -19,7 +19,7 @@ This is purely for self-education. I only submit answers to unlock part 2 of eac
 | `solution.py` | The solution to both parts |
 | `test_solution.py` | Tests, using invented examples |
 | `README.md` | An explainer covering the problem, the concept, the solution, complexity, alternatives, trade-offs and pitfalls |
-| `viz.html` | An interactive, step-by-step visualisation: download it and open it in a browser |
+| `viz.html` | An interactive, step-by-step visualisation. Open it from the links under Progress, because GitHub shows the file itself as code |
 | `viz.svg` | A still image from the visualisation |
 
 Each explainer ends with an experiment log of what the model got right, what it got wrong and what fixed it.
@@ -28,7 +28,7 @@ Each explainer ends with an experiment log of what the model got right, what it 
 
 | Day | Concept | Part 1 | Part 2 | Explainer | Visualisation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Frequency counting and top-k selection | Done | Done | [Read](day01/README.md) | [viz.html](day01/viz.html) |
+| 1 | Frequency counting and top-k selection | Done | Done | [Read](day01/README.md) | [Open](https://cianc.github.io/AoC2026/day01/viz.html) |
 | 2 | | | | | |
 | 3 | | | | | |
 | 4 | | | | | |

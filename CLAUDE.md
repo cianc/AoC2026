@@ -100,6 +100,7 @@ Before building one, finish this sentence: "After watching this, the reader will
 - Show the algorithm's state changing (what it is considering, what it has ruled out, what it knows), not just the final answer.
 - Where it teaches something, show the naive and chosen approaches side by side, with a count of the work each has done.
 - `viz.html` is one self-contained file that opens offline, with no external scripts, fonts or data.
+- Link to it on GitHub Pages, at `https://cianc.github.io/AoC2026/dayNN/viz.html`. GitHub shows the file in the repo as code.
 - Provide play, pause, step forward, step back and reset. Caption each step in plain words.
 - Use the invented example, small enough to follow by eye.
 - The steps must come from the real algorithm. If it is reimplemented in JavaScript, check its result against `solution.py`.
