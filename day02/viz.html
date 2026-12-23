@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: how the rearranged robot goes further</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#d5dae3;--go:#1f5fbf;--short:#a34a00;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#364050;--go:#8bb8ff;--short:#ffb066}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 12px;color:var(--soft);max-width:70ch}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+h2{font-size:1rem;margin:0 0 4px}
+.ring{display:block;width:100%;max-width:230px;margin:0 auto}
+.ring text{text-anchor:middle;dominant-baseline:central;font-weight:700}
+.arc{fill:none;stroke:var(--go);stroke-width:7;stroke-linecap:round}
+.robot{fill:none;stroke:var(--ink);stroke-width:4}
+.big{font-size:32px;fill:var(--ink)}.sub{font-size:14px;fill:var(--soft);font-weight:400!important}
+.move{display:grid;grid-template-columns:52px 1fr 18px;gap:8px;align-items:center;height:25px;border-radius:6px;padding:0 5px;border:2px solid transparent}
+.move>span:first-child{white-space:nowrap}.move.now{border-color:var(--ink)}.move.todo{opacity:.45}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.cells i{height:13px;border-radius:3px;border:2px solid var(--line)}
+.cells .go{background:var(--go);border-color:var(--go)}
+.cells .short{border:2px dashed var(--short)}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.sum{margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.sum b{font-size:1.1rem}.sum span{color:var(--short)}
+.cap{margin:0;min-height:4.4em}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0 14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+button.main{background:var(--go);border-color:var(--go);color:var(--card);min-width:76px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+#back,#next{text-transform:capitalize}
+@media (max-width:680px){main{padding:12px 10px 0}h1{font-size:1.15rem}.lead{font-size:.875rem;margin-bottom:10px}.panels{gap:8px}.panel{padding:9px 8px}h2{font-size:.9375rem}.sub{font-size:18px}.move{grid-template-columns:44px 1fr 10px;gap:4px;padding:0 2px;font-size:.875rem}.cells{gap:2px}.cells i{border-width:1.5px!important}.cap{font-size:.875rem;min-height:7.3em}.sum{font-size:.875rem}.wide{display:none}.controls{gap:6px;padding:8px 0}button{padding:8px 9px}button.main{min-width:64px}}
+</style>
+</head>
+<body>
+<main>
+<h1>How the rearranged robot goes further</h1>
+<p class="lead">After watching this, the reader will see that the robot only falls short of a full lap when it changes colour, and that the rearranged program keeps the total shortfall as small as possible.</p>
+<div class="panels">
+<section class="panel" id="a"><h2>Original: <span class="prog"></span></h2></section>
+<section class="panel" id="b"><h2>Rearranged: <span class="prog"></span></h2></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const PROGRAM='oyoryo',COLOURS='roygbv',N=6;
+const NAME={r:'red',o:'orange',y:'yellow',g:'green',b:'blue',v:'violet'};
+const FILL={r:['#cf3030','#fff'],o:['#f08a1c','#1a2230'],y:['#f2cf1d','#1a2230'],g:['#23803c','#fff'],b:['#2b62c9','#fff'],v:['#8245bd','#fff']};
+
+// distance() in solution.py. JavaScript's % can be negative, so this needs the + N.
+function distance(s,d){return s===d?N:(COLOURS.indexOf(d)-COLOURS.indexOf(s)+N)%N}
+// The order part2() uses: r v b g y o, using up each colour in turn.
+function rearrange(p){return ['r',...[...COLOURS.slice(1)].reverse()].map(c=>[...p].filter(x=>x===c).join('')).join('')}
+function trace(p){let cur='r',total=0;return [...p].map(c=>{const d=distance(cur,c),m={from:cur,to:c,d};total+=d;m.total=total;cur=c;return m})}
+
+const A=trace(PROGRAM),B=trace(rearrange(PROGRAM)),LAST=PROGRAM.length+1;
+const $=id=>document.getElementById(id);
+const pt=(k,r)=>{const t=(k*60-90)*Math.PI/180;return [120+r*Math.cos(t),120+r*Math.sin(t)]};
+const nodes=[...COLOURS].map((c,k)=>{const [x,y]=pt(k,92);return `<circle cx="${x}" cy="${y}" r="17" fill="${FILL[c][0]}"/><text x="${x}" y="${y}" fill="${FILL[c][1]}" font-size="17">${c}</text>`}).join('');
+for(const [id,p] of [['a',PROGRAM],['b',rearrange(PROGRAM)]]){
+  $(id).querySelector('.prog').textContent=p;
+  $(id).insertAdjacentHTML('beforeend',`<svg class="ring" viewBox="0 0 240 240" role="img" aria-label="Ring of the six colours, in order clockwise. The outlined colour is where the robot is.">${nodes}<g class="live"></g></svg><div class="moves"></div><p class="sum"></p><p class="cap" aria-live="polite"></p>`);
+}
+function arc(m){
+  const k=COLOURS.indexOf(m.from),pts=[];
+  for(let i=0;i<=m.d*12;i++)pts.push(pt(k+i/12*(1),62).map(v=>v.toFixed(1)).join(','));
+  // Stop just short of the target so that the arrowhead lands on it.
+  const [x,y]=pt(k+m.d,62),ang=(k+m.d)*60;
+  return `<polyline class="arc" points="${pts.slice(0,-2).join(' ')}"/><circle cx="${pt(k,62)[0]}" cy="${pt(k,62)[1]}" r="6" fill="var(--go)"/><path d="M-10,-10L6,0L-10,10Z" fill="var(--go)" transform="translate(${x},${y}) rotate(${ang})"/>`;
+}
+function caption(m,i){
+  const s=N-m.d;
+  if(!s)return `${m.from===m.to&&i===0?'Starts on red. ':''}${cap(NAME[m.from])} to ${NAME[m.to]} is a full lap: 6.`;
+  return `${i===0?'Starts on red. ':''}${cap(NAME[m.from])} to ${NAME[m.to]} is ${m.d}, which is ${s} short of a full lap.`;
+}
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+function draw(id,T,at){
+  const el=$(id),i=Math.min(at,T.length),m=i?T[i-1]:null,here=m?m.to:'r',done=at===LAST;
+  const [x,y]=pt(COLOURS.indexOf(here),92),total=m?m.total:0,short=i*N-total;
+  el.querySelector('.live').innerHTML=(m&&!done?arc(m):'')+`<circle class="robot" cx="${x}" cy="${y}" r="22"/>`+
+    (done?`<text class="big" x="120" y="112">${total}</text><text class="sub" x="120" y="138">in total</text>`:m?`<text class="big" x="120" y="112">+${m.d}</text><text class="sub" x="120" y="138">${m.d===N?'full lap':`${N-m.d} short`}</text>`:`<text class="sub" x="120" y="120">robot on red</text>`);
+  el.querySelector('.moves').innerHTML=T.map((t,j)=>{const seen=j<i;
+    return `<div class="move ${seen?'':'todo'} ${j===i-1&&!done?'now':''}"><span>${t.from} → ${t.to}</span><span class="cells">${[...Array(N)].map((_,k)=>`<i class="${seen?(k<t.d?'go':'short'):''}"></i>`).join('')}</span><span class="n">${seen?t.d:''}</span></div>`}).join('');
+  el.querySelector('.sum').innerHTML=`Distance <b>${total}</b> · <span>short by ${short}</span>`;
+  el.querySelector('.cap').textContent=done?`${i} full laps would be ${i*N}. This order falls short by ${short}, so it goes ${total}.`+(id==='b'?' Its colours run backwards round the ring just once, from red to orange.':' It keeps changing colour and losing distance each time.'):m?caption(m,i-1):'Each move goes clockwise to the next colour in the program.';
+}
+let at=0,timer=null;
+function show(i){at=Math.max(0,Math.min(LAST,i));draw('a',A,at);draw('b',B,at);
+  $('back').disabled=at===0;$('next').disabled=at===LAST;$('pos').textContent=`${at} of ${LAST}`;if(at===LAST)stop()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer)return stop();if(at===LAST)show(0);$('play').textContent='Pause';timer=setInterval(()=>show(at+1),2200)};
+$('next').onclick=()=>{stop();show(at+1)};
+$('back').onclick=()=>{stop();show(at-1)};
+$('reset').onclick=()=>{stop();show(0)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+show(0);
+</script>
+</body>
+</html>
