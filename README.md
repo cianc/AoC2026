@@ -1,23 +1,62 @@
 # AoC2026
 
-My Python solutions for [Advent of Code 2026](https://adventofcode.com/2026).
+I'm using [Advent of Code 2026](https://adventofcode.com/2026) primarily as a handy set of exercises to experiment with some LLM workflows and visualisations/explainers, and secondarily as a fun set of puzzles.
 
-Each day has its own folder, `day01` to `day12`, with a `solution.py` started from `template.py`.
-It uses only the standard library and needs Python 3.10 or later.
+> **Status:** draft. No days solved yet.
+
+## Goals
+
+- **Try out some LLM workflows.** Phone as an IDE, collaborative design, TDD, comparing models etc.
+- **Try out visualisation.** Find out which kinds of pictures and animations make an algorithm easier to understand.
+- **Understand the concepts.** Be able to explain the idea behind each puzzle, why the solution works and when another approach would be better, without having written the code.
+
+This is purely for self-education. I only submit answers to unlock part 2 of each puzzle.
+
+## What each day contains
+
+| File | What it is |
+| --- | --- |
+| `solution.py` | The solution to both parts |
+| `test_solution.py` | Tests, using invented examples |
+| `README.md` | An explainer covering the problem, the concept, the solution, complexity, alternatives, trade-offs and pitfalls |
+| `viz.html` | An interactive, step-by-step visualisation: download it and open it in a browser |
+| `viz.svg` | A still image from the visualisation |
+
+Each explainer ends with an experiment log of what the model got right, what it got wrong and what fixed it.
+
+## Progress
+
+| Day | Concept | Part 1 | Part 2 | Explainer | Visualisation |
+| --- | --- | --- | --- | --- | --- |
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+| 6 | | | | | |
+| 7 | | | | | |
+| 8 | | | | | |
+| 9 | | | | | |
+| 10 | | | | | |
+| 11 | | | | | |
+| 12 | | | | | |
 
 ## Running a day
 
+You need Python 3.10 or later and nothing else.
+
 1. Save your puzzle input as `day01/input.txt`.
-2. Run it:
+2. Run the solution, or pass another file, such as the puzzle's example:
 
    ```
    python day01/solution.py
+   python day01/solution.py day01/example.txt
    ```
 
-To try the example from the puzzle page, save it as `day01/example.txt` and pass the path:
+3. Run that day's tests, if it has them:
 
-```
-python day01/solution.py day01/example.txt
-```
+   ```
+   python -m unittest discover -s day01
+   ```
 
-All `.txt` files are ignored by git, because Advent of Code asks people not to publish puzzle text or inputs.
+Puzzle text and inputs aren't included, because Advent of Code asks people not to publish them. Git ignores all `.txt` files here for that reason.
