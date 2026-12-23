@@ -1,0 +1,15 @@
+# Puzzle inputs, examples and text: Advent of Code asks people not to publish these
+*.txt
+inputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
