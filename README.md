@@ -2,7 +2,7 @@
 
 I'm using [Advent of Code 2026](https://adventofcode.com/2026) primarily as a handy set of exercises to experiment with some LLM workflows and visualisations/explainers, and secondarily as a fun set of puzzles.
 
-> **Status:** draft. No days solved yet.
+> **Status:** draft. Day 1 is done.
 
 ## Goals
 
@@ -28,7 +28,7 @@ Each explainer ends with an experiment log of what the model got right, what it 
 
 | Day | Concept | Part 1 | Part 2 | Explainer | Visualisation |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
+| 1 | Frequency counting and top-k selection | Done | Done | [Read](day01/README.md) | [viz.html](day01/viz.html) |
 | 2 | | | | | |
 | 3 | | | | | |
 | 4 | | | | | |

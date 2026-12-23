@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: why the bottom three can't be kept while counting</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#d5dae3;--in:#1f5fbf;--inbg:#e3edfb;--out:#a34a00;--outbg:#fdeedd;--ok:#17703f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#364050;--in:#8bb8ff;--inbg:#1d3354;--out:#ffb066;--outbg:#47300f;--ok:#6fd49b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 0}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 14px;color:var(--soft);max-width:68ch}
+.tape{display:flex;gap:4px;margin:0 0 12px}
+.tape span{flex:1 1 0;max-width:52px;text-align:center;padding:5px 0;border:2px solid var(--line);border-radius:6px;background:var(--card);font-variant-numeric:tabular-nums}
+.tape .read{color:var(--soft);background:transparent}
+.tape .now{border-color:var(--ink);font-weight:700}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+h2{font-size:1rem;margin:0}
+.checks{color:var(--soft);font-size:.875rem;margin:0 0 8px}
+.row{display:grid;grid-template-columns:22px 1fr 24px 92px;align-items:center;gap:8px;height:30px;padding:0 6px;border-radius:6px;border:2px solid transparent}
+.row.now{border-color:var(--ink)}
+.id{font-weight:700}
+.bar{display:flex;gap:3px}
+.bar i{width:22px;max-width:23%;height:14px;border-radius:3px;background:var(--soft)}
+.row.in .bar i{background:var(--in)}
+.row.passed .bar i{background:transparent;border:2px dashed var(--out)}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{font-size:.8125rem;color:var(--soft)}
+.in .tag{color:var(--in)}
+.passed .tag{color:var(--out);font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.slot{border:2px dashed var(--line);border-radius:8px;height:46px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--soft)}
+.slot.full{border:2px solid var(--in);background:var(--inbg);color:var(--ink)}
+.slot b{font-size:1.15rem}.slot small{font-size:.8125rem}
+.cap{min-height:4.4em;margin:0}
+.verdict{font-weight:700}.bad .verdict{color:var(--out)}.good .verdict{color:var(--ok)}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0 14px;margin-top:6px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+button.main{background:var(--in);border-color:var(--in);color:var(--card);min-width:76px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+@media (max-width:680px){.panels{grid-template-columns:1fr;gap:10px}main{padding:14px 12px 0}.panel{padding:10px 12px}h1{font-size:1.15rem}.cap{min-height:3em;font-size:.9375rem}.slot{height:38px}.slots{margin:6px 0}.row{height:26px}.controls{gap:6px}button{padding:8px 10px}.wide{display:none}#back,#next{text-transform:capitalize}.lead{font-size:.875rem;margin-bottom:10px}.controls{padding:8px 0}.controls button{padding:8px 9px}button.main{min-width:64px}#pos{font-size:.8125rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>Why the bottom three can't be kept while counting</h1>
+<p class="lead">After watching this, the reader will see that a running bottom three can pass over an ID for good, while counting everything first can't.</p>
+<div class="tape" id="tape" aria-label="The list of IDs, read left to right"></div>
+<div class="panels">
+<section class="panel" id="run"><h2>Keep a bottom three while counting</h2></section>
+<section class="panel" id="first"><h2>Count first, then choose</h2></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const IDS=[2,3,5,7,2,2,2,3,3,5];
+
+// First key with the highest value, matching Python's max(d, key=d.get).
+function highest(m){let best=null;for(const [k,v] of m)if(best===null||v>m.get(best))best=k;return best}
+const copy=m=>new Map(m);
+
+// Part 1's algorithm flipped to keep the lowest three. It is wrong on purpose.
+function traceRunning(ids){
+  const counts=new Map(),low=new Map(),steps=[];
+  for(const id of ids){
+    const n=(counts.get(id)||0)+1;counts.set(id,n);let text;
+    if(low.has(id)){low.set(id,n);text=`${id} is already in the list, so its count goes up to ${n}.`}
+    else if(low.size<3){low.set(id,n);text=`${id} is new and there is an empty slot, so it goes in.`}
+    else{const h=highest(low),hn=low.get(h);
+      if(n<hn){low.delete(h);low.set(id,n);text=`${id} has a count of ${n}, lower than ${h}'s ${hn}, so it replaces ${h}.`}
+      else text=`${id} has a count of ${n}. That isn't lower than the highest in the list (${hn}), so it is passed over.`}
+    steps.push({id,counts:copy(counts),low:copy(low),checks:steps.length+1,text});
+  }
+  return steps;
+}
+// part2 in solution.py, split into its counting and choosing passes.
+function traceCountFirst(ids){
+  const counts=new Map(),low=new Map(),count=[],choose=[];
+  for(const id of ids){counts.set(id,(counts.get(id)||0)+1);
+    count.push({id,counts:copy(counts),low:new Map(),checks:0,text:`Count ${id}: now ${counts.get(id)}. Nothing is chosen yet.`})}
+  for(const [id,n] of counts){let text;
+    if(low.size<3){low.set(id,n);text=`${id} has a final count of ${n}. There is an empty slot, so it goes in.`}
+    else{const h=highest(low),hn=low.get(h);
+      if(n<hn){low.delete(h);low.set(id,n);text=`${id} has a final count of ${n}, lower than ${h}'s ${hn}, so it replaces ${h}.`}
+      else text=`${id} has a final count of ${n}, not lower than ${hn}, so it is ruled out for good.`}
+    choose.push({id,counts:copy(counts),low:copy(low),checks:choose.length+1,text})}
+  return {count,choose};
+}
+function build(ids){
+  const run=traceRunning(ids),{count,choose}=traceCountFirst(ids);
+  const none={id:null,counts:new Map(),low:new Map(),checks:0,text:'Nothing read yet.'};
+  const frames=[{read:0,run:none,first:none}];
+  ids.forEach((_,i)=>frames.push({read:i+1,run:run[i],first:count[i]}));
+  const stuck={...run[run.length-1],id:null,text:'The list has ended, so nothing here can change any more.'};
+  choose.forEach(c=>frames.push({read:ids.length+1,run:stuck,first:c}));
+  const right=[...choose[choose.length-1].low.keys()].sort((a,b)=>a-b),got=[...stuck.low.keys()].sort((a,b)=>a-b);
+  const missed=right.filter(x=>!got.includes(x)),extra=got.filter(x=>!right.includes(x));
+  frames.push({read:ids.length+1,
+    run:{...stuck,verdict:'Wrong.',bad:true,text:`It kept ${extra.join(', ')} and missed ${missed.join(', ')}. When ${missed.join(', ')} appeared it was only level with the others, and it never came up again to be rechecked.`},
+    first:{...choose[choose.length-1],id:null,verdict:'Right.',good:true,text:'Counts were final before anything was ruled out, so no ID could deserve its place back later.'}});
+  return frames;
+}
+const frames=build(IDS),distinct=[...new Set(IDS)];
+const $=id=>document.getElementById(id);
+$('tape').innerHTML=IDS.map(i=>`<span>${i}</span>`).join('');
+for(const id of ['run','first'])$(id).insertAdjacentHTML('beforeend','<p class="checks"></p><div class="rows"></div><div class="slots"></div><p class="cap" aria-live="polite"></p>');
+function draw(el,s,counting){
+  el.classList.toggle('bad',!!s.bad);el.classList.toggle('good',!!s.good);
+  el.querySelector('.checks').textContent=`Checks of the three slots: ${s.checks}`;
+  el.querySelector('.rows').innerHTML=distinct.map(id=>{
+    const n=s.counts.get(id)||0,isIn=s.low.has(id),order=distinct.indexOf(id);
+    const judged=n&&!isIn&&(!counting||(s.checks>order));
+    const tag=!n?'not seen':isIn?'in the list':judged?(counting?'ruled out':'passed over'):'counted';
+    return `<div class="row ${isIn?'in':judged?'passed':''} ${s.id===id?'now':''}"><span class="id">${id}</span><span class="bar">${'<i></i>'.repeat(n)}</span><span class="n">${n}</span><span class="tag">${tag}</span></div>`}).join('');
+  const slots=[...s.low];
+  el.querySelector('.slots').innerHTML=[0,1,2].map(i=>slots[i]?`<div class="slot full"><b>${slots[i][0]}</b><small>count ${slots[i][1]}</small></div>`:'<div class="slot"><small>empty</small></div>').join('');
+  el.querySelector('.cap').innerHTML=(s.verdict?`<span class="verdict">${s.verdict}</span> `:'')+s.text;
+}
+let at=0,timer=null;
+function show(i){
+  at=Math.max(0,Math.min(frames.length-1,i));const f=frames[at];
+  [...$('tape').children].forEach((c,j)=>c.className=j<f.read-1?'read':j===f.read-1?'now':'');
+  draw($('run'),f.run,false);draw($('first'),f.first,true);
+  $('back').disabled=at===0;$('next').disabled=at===frames.length-1;
+  $('pos').textContent=`${at} of ${frames.length-1}`;
+  if(at===frames.length-1)stop();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer)return stop();if(at===frames.length-1)show(0);$('play').textContent='Pause';timer=setInterval(()=>show(at+1),1900)};
+$('next').onclick=()=>{stop();show(at+1)};
+$('back').onclick=()=>{stop();show(at-1)};
+$('reset').onclick=()=>{stop();show(0)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+show(0);
+</script>
+</body>
+</html>
