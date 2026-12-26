@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6: finding a light from distances alone</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#d5dae3;--go:#1f5fbf;--gobg:#dbe8fa;--ok:#17703f;--no:#a34a00;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#3a4557;--go:#8bb8ff;--gobg:#22385a;--ok:#6fd49b;--no:#ffb066}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 12px;color:var(--soft);max-width:74ch}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+#map{display:block;width:100%;max-width:460px;margin:0 auto}
+#map text{text-anchor:middle;dominant-baseline:central;font-size:14px;font-weight:700}
+#map .ax{font-size:11px;font-weight:400;fill:var(--soft)}
+.cap{margin:0 0 10px;min-height:7.4em}
+.cap b{display:block}
+h2{font-size:.9375rem;margin:0 0 4px}
+.dist{list-style:none;margin:0 0 10px;padding:0;min-height:11.5em}
+.dist li{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:3px 0;border-top:1px solid var(--line);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.dist .now{font-weight:700;color:var(--go)}
+.poss{margin:0;font-size:.9375rem;min-height:3em}
+.key{display:flex;flex-wrap:wrap;gap:2px 14px;margin:8px 0 0;font-size:.8125rem;color:var(--soft)}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0 14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+button.main{background:var(--go);border-color:var(--go);color:var(--card);min-width:76px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+#back,#next{text-transform:capitalize}
+@media (max-width:680px){main{padding:12px 10px 0}h1{font-size:1.15rem}.lead{font-size:.875rem;margin-bottom:8px}.cols{grid-template-columns:minmax(0,1fr);gap:8px}.panel{padding:8px 10px}#map{max-width:312px}.key{margin-top:4px;font-size:.75rem}.cap{min-height:5.8em;font-size:.9rem;margin-bottom:4px}h2{font-size:.8125rem;margin-bottom:2px}.dist{display:flex;flex-wrap:wrap;gap:3px 6px;min-height:3.7em;margin-bottom:4px}.dist li{display:block;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.8125rem}.dist .at{display:none}.poss{font-size:.875rem;min-height:1.5em}.wide{display:none}.controls{gap:6px;padding:8px 0}button{padding:8px 9px}button.main{min-width:64px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Finding a light from distances alone</h1>
+<p class="lead">After watching this, the reader will see that each known light puts the missing one somewhere on a diamond, and that a light placed along the way can settle it when the first three diamonds don't.</p>
+<div class="cols">
+<section class="panel"><svg id="map" role="img" aria-label="Graph paper with the lights placed so far, their diamonds, and the positions still possible"></svg>
+<p class="key"><span>● placed light</span><span>◌ diamond</span><span>? still possible</span></p></section>
+<section class="panel"><p class="cap" id="cap" aria-live="polite"></p><h2 id="dhead"></h2><ul class="dist" id="dist"></ul><p class="poss" id="poss"></p></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const MANUAL='5-2,7 4-2,1,3 9-2,1 8-7,3 6-1,3 7-4',KNOWN={1:[12,21],2:[11,20],3:[11,22]},TARGET=8;
+function parse(text){
+  const w=new Map(),add=(a,b)=>{if(!w.has(a))w.set(a,new Set());w.get(a).add(b)};
+  for(const l of text.split(/\s+/)){const [a,o]=l.split('-');for(const b of o.split(',')){add(+a,+b);add(+b,+a)}}
+  return w;
+}
+// distances(), diamond() and locate() in solution.py.
+function distances(w,start){
+  const found=new Map([[start,0]]);let layer=[start],k=0;
+  while(layer.length){k++;const next=[];for(const l of layer)for(const o of w.get(l))if(!found.has(o)){found.set(o,k);next.push(o)}layer=next}
+  return found;
+}
+const on=(p,c,k)=>Math.abs(p[0]-c[0])+Math.abs(p[1]-c[1])===k;
+function diamond([x,y],k){const out=[];for(let a=-k;a<=k;a++){const u=k-Math.abs(a);out.push([x+a,y+u]);if(u)out.push([x+a,y-u])}return out}
+function trace(w,known,target){
+  const placed=new Map(Object.entries(known).map(([k,p])=>[+k,p])),steps=new Map([...placed.keys()].map(m=>[m,distances(w,m)])),frames=[];
+  const snap=o=>frames.push({placed:new Map(placed),...o});
+  const positions=l=>{let ps=null;for(const [m,p] of placed){const k=steps.get(m).get(l);ps=ps?ps.filter(q=>on(q,p,k)):diamond(p,k)}return ps};
+  snap({kind:'start',light:target,rings:[],possible:[]});
+  let possible=null;const rings=[];
+  for(const [m,p] of placed){const k=steps.get(m).get(target);rings.push({m,p,k});possible=possible?possible.filter(q=>on(q,p,k)):diamond(p,k);snap({kind:'ring',light:target,rings:[...rings],possible})}
+  let progress=true;
+  while(possible.length>1&&progress){
+    progress=false;
+    for(const l of [...w.keys()].filter(x=>!placed.has(x)&&x!==target).sort((a,b)=>a-b)){
+      const where=positions(l),rs=[...placed].map(([m,p])=>({m,p,k:steps.get(m).get(l)}));
+      if(where.length!==1){snap({kind:'skip',light:l,rings:rs,possible:where});continue}
+      snap({kind:'place',light:l,rings:rs,possible:where});
+      placed.set(l,where[0]);steps.set(l,distances(w,l));progress=true;
+      const k=steps.get(l).get(target),before=possible.length;
+      rings.push({m:l,p:where[0],k});possible=possible.filter(q=>on(q,where[0],k));
+      snap({kind:'use',light:target,rings:[...rings],possible,before,by:l});
+      if(possible.length===1)break;
+    }
+  }
+  return {frames,answer:possible.length===1?possible[0]:null};
+}
+const WIRES=parse(MANUAL),{frames,answer}=trace(WIRES,KNOWN,TARGET),LAST=frames.length-1;
+const pts=frames.flatMap(f=>f.rings.flatMap(r=>diamond(r.p,r.k)));
+const lo=[0,1].map(i=>Math.min(...pts.map(p=>p[i]))),hi=[0,1].map(i=>Math.max(...pts.map(p=>p[i])));
+const S=40,W=(hi[0]-lo[0])*S+62,H=(hi[1]-lo[1])*S+58;
+const X=x=>42+(x-lo[0])*S,Y=y=>18+(hi[1]-y)*S;
+const $=id=>document.getElementById(id),xy=p=>`${p[0]},${p[1]}`,pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+$('map').setAttribute('viewBox',`0 0 ${W} ${H}`);
+function map(f,end){
+  let s='';
+  for(let x=lo[0];x<=hi[0];x++)s+=`<line x1="${X(x)}" y1="${Y(lo[1])}" x2="${X(x)}" y2="${Y(hi[1])}" stroke="var(--line)"/><text class="ax" x="${X(x)}" y="${H-14}">${x}</text>`;
+  for(let y=lo[1];y<=hi[1];y++)s+=`<line x1="${X(lo[0])}" y1="${Y(y)}" x2="${X(hi[0])}" y2="${Y(y)}" stroke="var(--line)"/><text class="ax" x="14" y="${Y(y)}">${y}</text>`;
+  const placed=new Map(f.placed);if(end)placed.set(TARGET,answer);
+  for(const [a,p] of placed)for(const b of WIRES.get(a))if(a<b&&placed.has(b))s+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(placed.get(b)[0])}" y2="${Y(placed.get(b)[1])}" stroke="var(--soft)" stroke-width="4"/>`;
+  f.rings.forEach((r,i)=>{if(end)return;const now=(f.kind==='ring'||f.kind==='use')&&i===f.rings.length-1,[x,y]=r.p,k=r.k;
+    s+=`<polygon points="${[[x,y+k],[x+k,y],[x,y-k],[x-k,y]].map(q=>`${X(q[0])},${Y(q[1])}`).join(' ')}" fill="${now?'var(--gobg)':'none'}" fill-opacity=".55" stroke="${now?'var(--go)':'var(--soft)'}" stroke-width="${now?3:1.6}" stroke-dasharray="${now?'none':'5 4'}"/>`});
+  if(!end)for(const p of f.possible){const one=f.possible.length===1&&f.kind!=='ring';s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="13" fill="var(--card)" stroke="${one?'var(--ok)':'var(--no)'}" stroke-width="3"/><text x="${X(p[0])}" y="${Y(p[1])}" fill="var(--ink)">${one?f.light:'?'}</text>`}
+  for(const [l,p] of placed){const t=l===TARGET;s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="14" fill="${t?'var(--ok)':l in KNOWN?'var(--go)':'var(--ink)'}"/><text x="${X(p[0])}" y="${Y(p[1])}" fill="var(--card)">${l}</text>`}
+  $('map').innerHTML=s;
+}
+function text(f,end){
+  const n=f.possible.length,r=f.rings[f.rings.length-1];
+  if(end)return `<b>Light ${TARGET} is at ${xy(answer)}</b>Every position came from counting wires. Nothing had to be turned or flipped, because the number of wires between two lights is the same whichever way round the grid is.`;
+  switch(f.kind){
+    case 'start':return `<b>Where is light ${TARGET}?</b>Only lights 1, 2 and 3 have known positions. For everything else, there is just a list of which lights are wired together.`;
+    case 'ring':return `<b>Light ${TARGET} is ${pl(r.k,'wire')} from light ${r.m}</b>So the steps across plus the steps up or down come to ${r.k}. That puts it somewhere on a diamond. ${n===1?'One position fits.':`${n} positions fit so far.`}`;
+    case 'skip':return `<b>Try light ${f.light}: not certain</b>Its diamonds meet at ${n} positions, so it can't be placed yet. Move on to the next light.`;
+    case 'place':return `<b>Place light ${f.light} first</b>Its diamonds all meet at one position, ${xy(f.possible[0])}. So it is certain, and can be used as another marker.`;
+    case 'use':return `<b>Use light ${f.by} to look for light ${TARGET}</b>They are ${pl(r.k,'wire')} apart, which gives another diamond. `+(n===f.before?`Both positions are on it, so it doesn't help.`:`Only one of the ${f.before} positions is on it.`);
+  }
+}
+let at=0,timer=null;
+function show(i){
+  at=Math.max(0,Math.min(LAST+1,i));const end=at===LAST+1,f=frames[end?LAST:at];
+  map(f,end);$('cap').innerHTML=text(f,end);
+  $('dhead').textContent=`Wires to light ${f.light} from`;
+  $('dist').innerHTML=f.rings.map((r,j)=>`<li class="${(f.kind==='ring'||f.kind==='use')&&j===f.rings.length-1&&!end?'now':''}"><span>light ${r.m}: </span><span class="at">${xy(r.p)}</span><span>${pl(r.k,'wire')}</span></li>`).join('');
+  $('poss').innerHTML=f.kind==='start'?'':`Light ${f.light} could be at: <b>${f.possible.length<=4?f.possible.map(xy).join(' or '):f.possible.length+' positions'}</b>`;
+  $('back').disabled=at===0;$('next').disabled=end;$('pos').textContent=`${at} of ${LAST+1}`;
+  if(end)stop();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer)return stop();if(at===LAST+1)show(0);$('play').textContent='Pause';timer=setInterval(()=>show(at+1),2600)};
+$('next').onclick=()=>{stop();show(at+1)};
+$('back').onclick=()=>{stop();show(at-1)};
+$('reset').onclick=()=>{stop();show(0)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+show(0);
+</script>
+</body>
+</html>

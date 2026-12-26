@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="t d"><title id="t">Three diamonds leave two positions for light 8, and a fourth settles it</title><desc id="d">On the left, diamonds around lights 1, 2 and 3 all pass through 10,22 and 11,23. On the right, a fourth diamond around light 7 passes through only 10,22.</desc><rect width="800" height="430" rx="14" fill="#f7f8fa"/>
+<rect x="16" y="16" width="378" height="398" rx="10" fill="#fff" stroke="#d5dae3"/>
+<text x="205" y="42" font-size="17" fill="#1a2230" font-weight="700" text-anchor="middle">Lights 1, 2 and 3</text>
+<path d="M60 356V62" stroke="#e1e5ec"/>
+<text x="60" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">8</text>
+<path d="M102 356V62" stroke="#e1e5ec"/>
+<text x="102" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">9</text>
+<path d="M144 356V62" stroke="#e1e5ec"/>
+<text x="144" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">10</text>
+<path d="M186 356V62" stroke="#e1e5ec"/>
+<text x="186" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">11</text>
+<path d="M228 356V62" stroke="#e1e5ec"/>
+<text x="228" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">12</text>
+<path d="M270 356V62" stroke="#e1e5ec"/>
+<text x="270" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">13</text>
+<path d="M312 356V62" stroke="#e1e5ec"/>
+<text x="312" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">14</text>
+<path d="M354 356V62" stroke="#e1e5ec"/>
+<text x="354" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">15</text>
+<path d="M60 356H354" stroke="#e1e5ec"/>
+<text x="36" y="360" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">17</text>
+<path d="M60 314H354" stroke="#e1e5ec"/>
+<text x="36" y="318" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">18</text>
+<path d="M60 272H354" stroke="#e1e5ec"/>
+<text x="36" y="276" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">19</text>
+<path d="M60 230H354" stroke="#e1e5ec"/>
+<text x="36" y="234" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">20</text>
+<path d="M60 188H354" stroke="#e1e5ec"/>
+<text x="36" y="192" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">21</text>
+<path d="M60 146H354" stroke="#e1e5ec"/>
+<text x="36" y="150" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">22</text>
+<path d="M60 104H354" stroke="#e1e5ec"/>
+<text x="36" y="108" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">23</text>
+<path d="M60 62H354" stroke="#e1e5ec"/>
+<text x="36" y="66" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">24</text>
+<polygon points="228,62 354,188 228,314 102,188" fill="none" fill-opacity=".6" stroke="#566074" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="186,104 312,230 186,356 60,230" fill="none" fill-opacity=".6" stroke="#566074" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="186,104 228,146 186,188 144,146" fill="none" fill-opacity=".6" stroke="#566074" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="186" cy="104" r="14" fill="#fff" stroke="#a34a00" stroke-width="3"/>
+<text x="186" y="109" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">?</text>
+<circle cx="144" cy="146" r="14" fill="#fff" stroke="#a34a00" stroke-width="3"/>
+<text x="144" y="151" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">?</text>
+<circle cx="228" cy="188" r="14" fill="#1f5fbf"/>
+<text x="228" y="193" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="186" cy="230" r="14" fill="#1f5fbf"/>
+<text x="186" y="235" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<circle cx="186" cy="146" r="14" fill="#1f5fbf"/>
+<text x="186" y="151" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="205" y="402" font-size="15" fill="#a34a00" font-weight="700" text-anchor="middle">Two positions fit</text>
+<rect x="406" y="16" width="378" height="398" rx="10" fill="#fff" stroke="#d5dae3"/>
+<text x="595" y="42" font-size="17" fill="#1a2230" font-weight="700" text-anchor="middle">Adding light 7</text>
+<path d="M450 356V62" stroke="#e1e5ec"/>
+<text x="450" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">8</text>
+<path d="M492 356V62" stroke="#e1e5ec"/>
+<text x="492" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">9</text>
+<path d="M534 356V62" stroke="#e1e5ec"/>
+<text x="534" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">10</text>
+<path d="M576 356V62" stroke="#e1e5ec"/>
+<text x="576" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">11</text>
+<path d="M618 356V62" stroke="#e1e5ec"/>
+<text x="618" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">12</text>
+<path d="M660 356V62" stroke="#e1e5ec"/>
+<text x="660" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">13</text>
+<path d="M702 356V62" stroke="#e1e5ec"/>
+<text x="702" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">14</text>
+<path d="M744 356V62" stroke="#e1e5ec"/>
+<text x="744" y="375" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">15</text>
+<path d="M450 356H744" stroke="#e1e5ec"/>
+<text x="426" y="360" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">17</text>
+<path d="M450 314H744" stroke="#e1e5ec"/>
+<text x="426" y="318" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">18</text>
+<path d="M450 272H744" stroke="#e1e5ec"/>
+<text x="426" y="276" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">19</text>
+<path d="M450 230H744" stroke="#e1e5ec"/>
+<text x="426" y="234" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">20</text>
+<path d="M450 188H744" stroke="#e1e5ec"/>
+<text x="426" y="192" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">21</text>
+<path d="M450 146H744" stroke="#e1e5ec"/>
+<text x="426" y="150" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">22</text>
+<path d="M450 104H744" stroke="#e1e5ec"/>
+<text x="426" y="108" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">23</text>
+<path d="M450 62H744" stroke="#e1e5ec"/>
+<text x="426" y="66" font-size="11" fill="#566074" font-weight="400" text-anchor="middle">24</text>
+<polygon points="618,62 744,188 618,314 492,188" fill="none" fill-opacity=".6" stroke="#566074" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="576,104 702,230 576,356 450,230" fill="none" fill-opacity=".6" stroke="#566074" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="576,104 618,146 576,188 534,146" fill="none" fill-opacity=".6" stroke="#566074" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="534,146 576,188 534,230 492,188" fill="#dbe8fa" fill-opacity=".6" stroke="#1f5fbf" stroke-width="3" />
+<circle cx="576" cy="104" r="14" fill="#fff" stroke="#98a1b2" stroke-width="2"/>
+<text x="576" y="109" font-size="15" fill="#566074" font-weight="700" text-anchor="middle">✗</text>
+<circle cx="534" cy="146" r="14" fill="#17703f" stroke="#17703f" stroke-width="3"/>
+<text x="534" y="151" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">8</text>
+<circle cx="618" cy="188" r="14" fill="#1f5fbf"/>
+<text x="618" y="193" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="576" cy="230" r="14" fill="#1f5fbf"/>
+<text x="576" y="235" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<circle cx="576" cy="146" r="14" fill="#1f5fbf"/>
+<text x="576" y="151" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<circle cx="534" cy="188" r="14" fill="#1f5fbf"/>
+<text x="534" y="193" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">7</text>
+<text x="595" y="402" font-size="15" fill="#17703f" font-weight="700" text-anchor="middle">Light 8 is at 10,22</text>
+</svg>
