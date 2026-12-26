@@ -11,12 +11,40 @@ def parse(text: str) -> list[str]:
     return text.splitlines()
 
 
-def part1(data: list[str]) -> int | None:
-    return None
+def instructions(barcode: str, length: int) -> str | None:
+    """A list of this length that prints the barcode, or None if there isn't one."""
+    items = list(barcode[:length])
+    # The list starts as a copy of the first `length` characters, so those always
+    # match. Start checking where it begins to repeat.
+    for position in range(length, len(barcode)):
+        colour = barcode[position]
+        # The printer repeats the list, so this item prints this position.
+        item = position % length
+        if colour == "?":
+            continue
+        if items[item] == "?":
+            items[item] = colour
+        elif items[item] != colour:
+            return None
+    # Any "?" still here never met a readable colour, so any colour will do.
+    return "".join(items)
 
 
-def part2(data: list[str]) -> int | None:
-    return None
+def shortest(barcode: str) -> str:
+    """The shortest list of instructions that prints the barcode."""
+    for length in range(1, len(barcode)):
+        items = instructions(barcode, length)
+        if items is not None:
+            return items
+    return barcode  # the full length always works
+
+
+def part1(barcodes: list[str]) -> int:
+    return sum(len(shortest(barcode)) for barcode in barcodes)
+
+
+def part2(barcodes: list[str]) -> int:
+    return len(shortest("".join(barcodes)))
 
 
 def main() -> None:

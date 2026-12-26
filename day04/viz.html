@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: finding the shortest repeating list</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#d5dae3;--go:#1f5fbf;--ok:#17703f;--no:#b3261e;--nobg:#fbe4e2;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#3a4557;--go:#8bb8ff;--ok:#6fd49b;--no:#ff9b93;--nobg:#47201d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 12px;color:var(--soft);max-width:70ch}
+.strip{display:flex;gap:4px;margin:0 0 12px;align-items:center}
+.strip>b{font-size:.875rem;font-weight:400;color:var(--soft);margin-right:4px}
+.cell{width:38px;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid transparent;flex:none}
+.q{background:transparent;border:2px dashed var(--soft);color:var(--soft)}
+.r{background:#cf3030;color:#fff}.o{background:#f08a1c;color:#1a2230}.b{background:#2b62c9;color:#fff}.g{background:#23803c;color:#fff}.y{background:#f2cf1d;color:#1a2230}.v{background:#8245bd;color:#fff}
+.now{outline:3px solid var(--ink);outline-offset:1px}
+.dim{opacity:.32}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+h2{font-size:1rem;margin:0 0 8px}
+.wrap{display:grid;grid-template-columns:76px auto;gap:5px;align-items:center;min-height:352px;align-content:start}
+.wrap .lab{font-size:.8125rem;color:var(--soft)}
+.row{display:flex;gap:5px}
+.listrow{padding-bottom:7px;border-bottom:2px solid var(--line);margin-bottom:3px}
+.clash{box-shadow:0 0 0 4px var(--no)}
+.cap{margin:0 0 12px;min-height:6em}
+.cap b{display:block}
+.cap .bad{color:var(--no)}.cap .good{color:var(--ok)}
+.tries{list-style:none;margin:0 0 12px;padding:0}
+.tries li{display:grid;grid-template-columns:3.6em 1fr;padding:5px 0;border-top:1px solid var(--line);font-size:.9375rem;min-height:33px}
+.tries .bad{color:var(--no)}.tries .good{color:var(--ok);font-weight:700}
+.work{margin:0;font-size:.9375rem}
+.work span{color:var(--soft)}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0 14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+button.main{background:var(--go);border-color:var(--go);color:var(--card);min-width:76px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+#back,#next{text-transform:capitalize}
+@media (max-width:680px){main{padding:12px 10px 0}h1{font-size:1.15rem}.lead{font-size:.875rem;margin-bottom:8px}.strip{margin-bottom:8px}.strip>b{display:none}.cols{grid-template-columns:minmax(0,1fr);gap:8px}.panel{padding:8px 10px}.cell{width:29px;height:29px;font-size:.875rem;border-radius:6px}.wrap{min-height:277px;gap:4px}.row{gap:4px}h2{margin-bottom:5px}.listrow{padding-bottom:5px;margin-bottom:2px}.cap{min-height:4.4em;margin-bottom:4px;font-size:.9375rem}.tries{margin-bottom:4px}.tries li{padding:2px 0;min-height:26px;font-size:.875rem}.work{font-size:.875rem}.wide{display:none}.controls{gap:6px;padding:8px 0}button{padding:8px 9px}button.main{min-width:64px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Finding the shortest repeating list</h1>
+<p class="lead">After watching this, the reader will see that a list length works exactly when, with the barcode wrapped into rows of that length, no column holds two different colours.</p>
+<div class="strip" id="strip"></div>
+<div class="cols">
+<section class="panel"><h2 id="head"></h2><div class="wrap" id="wrap"></div></section>
+<section class="panel"><p class="cap" id="cap" aria-live="polite"></p><ul class="tries" id="tries"></ul><p class="work" id="work"></p></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const BARCODE='?r??rbo';
+const NAME={r:'red',o:'orange',y:'yellow',g:'green',b:'blue',v:'violet'};
+// shortest() and instructions() in solution.py, recording every step.
+function trace(barcode){
+  const frames=[],L=barcode.length;let steps=0,noSkip=0;
+  for(let n=1;n<=L;n++){
+    const items=[...barcode.slice(0,n)];let clash=null;noSkip+=n;
+    frames.push({n,items:[...items],pos:null,kind:'copy',steps,noSkip});
+    for(let p=n;p<L;p++){
+      const c=barcode[p],i=p%n;steps++;noSkip++;let kind='same';
+      if(c==='?')kind='gap';
+      else if(items[i]==='?'){items[i]=c;kind='fill'}
+      else if(items[i]!==c){kind='clash';clash=i}
+      frames.push({n,items:[...items],pos:p,item:i,kind,steps,noSkip});
+      if(kind==='clash')break;
+    }
+    if(clash===null){frames.push({n,items:[...items],pos:null,kind:'done',steps,noSkip});return {frames,answer:items.join('')}}
+  }
+}
+const {frames,answer}=trace(BARCODE),LAST=frames.length;
+const $=id=>document.getElementById(id);
+const cell=(c,cls='')=>`<span class="cell ${c==='?'?'q':c} ${cls}">${c}</span>`;
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+function text(f){
+  const c=f.pos===null?'':BARCODE[f.pos],have=f.pos===null?'':f.items[f.item],where=`Position ${f.pos} is printed by item ${f.item}.`;
+  switch(f.kind){
+    case 'copy':return `<b>Try a list of ${f.n}</b>Wrap the barcode into rows of ${f.n}. Copy the first row as the list. It can't clash with itself, so start checking at position ${f.n}.`;
+    case 'gap':return `<b>Unreadable: fine</b>${where} It could be any colour, so it can't clash.`;
+    case 'fill':return `<b>Fill the gap with ${NAME[c]}</b>${where} That item had no colour yet, so it has to be ${NAME[c]}.`;
+    case 'same':return `<b class="good">${cap(NAME[c])} matches</b>${where} That item is already ${NAME[c]}.`;
+    case 'clash':return `<b class="bad">${cap(NAME[c])} clashes with ${NAME[have]}</b>${where} One item can't print two colours, so no list of ${f.n} works.`;
+    case 'done':return `<b class="good">A list of ${f.n} works: ${f.items.join('')}</b>No column holds two colours. The last row is incomplete, which is fine, because the printer cuts off the extra.`;
+  }
+}
+let at=0,timer=null;
+function show(i){
+  at=Math.max(0,Math.min(LAST,i));const f=at?frames[at-1]:null;
+  $('strip').innerHTML='<b>Barcode</b>'+[...BARCODE].map((c,p)=>cell(c,f&&f.pos===p?'now':'')).join('');
+  if(!f){
+    $('head').textContent='The printer repeats its list';
+    $('wrap').innerHTML='<span class="lab">List</span><div class="row listrow"><span class="lab">not chosen yet</span></div>';
+    $('cap').innerHTML='<b>What is the shortest list that prints this barcode?</b>A ? can be printed in any colour. Try lengths 1, 2, 3 and so on until one works.';
+  }else{
+    $('head').textContent=`Rows of ${f.n}`;
+    let h=`<span class="lab">List</span><div class="row listrow">${f.items.map((c,j)=>cell(c,f.kind==='clash'&&j===f.item?'clash':f.item===j&&f.pos!==null?'now':'')).join('')}</div>`;
+    for(let s=0;s<BARCODE.length;s+=f.n){
+      const upto=f.pos===null?(f.kind==='done'?BARCODE.length:f.n-1):f.pos;
+      h+=`<span class="lab">from ${s}</span><div class="row">${[...BARCODE.slice(s,s+f.n)].map((c,j)=>{const p=s+j;return cell(c,p===f.pos?(f.kind==='clash'?'clash':'now'):p>upto?'dim':'')}).join('')}</div>`;
+    }
+    $('wrap').innerHTML=h;$('cap').innerHTML=text(f);
+  }
+  const seen=frames.slice(0,at);
+  $('tries').innerHTML=[...new Set(frames.map(x=>x.n))].map(n=>{const e=seen.find(x=>x.n===n&&(x.kind==='clash'||x.kind==='done')),on=f&&f.n===n;
+    return `<li><span>n = ${n}</span>${e?(e.kind==='clash'?`<span class="bad">✗ item ${e.item} needs two colours</span>`:`<span class="good">✓ ${e.items.join('')}</span>`):`<span>${on?'checking…':''}</span>`}</li>`}).join('');
+  $('work').innerHTML=`Steps so far: <b>${f?f.steps:0}</b> <span>(${f?f.noSkip:0} without skipping the copied row)</span>`;
+  $('back').disabled=at===0;$('next').disabled=at===LAST;$('pos').textContent=`${at} of ${LAST}`;
+  if(at===LAST)stop();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer)return stop();if(at===LAST)show(0);$('play').textContent='Pause';timer=setInterval(()=>show(at+1),2000)};
+$('next').onclick=()=>{stop();show(at+1)};
+$('back').onclick=()=>{stop();show(at-1)};
+$('reset').onclick=()=>{stop();show(0)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+show(0);
+</script>
+</body>
+</html>

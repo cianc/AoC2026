@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="t d"><title id="t">The barcode ?r??rbo wrapped into rows of 1, 2 and 3</title><desc id="d">In rows of 1, the only column holds red, blue and orange. In rows of 2, both columns hold two colours. In rows of 3, every column holds one colour, giving the list orb.</desc><rect width="800" height="400" rx="14" fill="#f7f8fa"/>
+<rect x="16" y="16" width="248" height="368" rx="10" fill="#fff" stroke="#d5dae3"/>
+<text x="140" y="44" font-size="17" fill="#1a2230" font-weight="700" text-anchor="middle">Rows of 1</text>
+<rect x="120.0" y="57" width="40" height="262" rx="9" fill="#fbe4e2" stroke="#b3261e" stroke-width="2"/>
+<rect x="124.0" y="62" width="32" height="32" rx="6" fill="none" stroke="#566074" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="140.0" y="84" font-size="17" fill="#566074" font-weight="700" text-anchor="middle">?</text>
+<rect x="123.0" y="98" width="34" height="34" rx="6" fill="#cf3030"/>
+<text x="140.0" y="121" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">r</text>
+<rect x="124.0" y="136" width="32" height="32" rx="6" fill="none" stroke="#566074" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="140.0" y="158" font-size="17" fill="#566074" font-weight="700" text-anchor="middle">?</text>
+<rect x="124.0" y="173" width="32" height="32" rx="6" fill="none" stroke="#566074" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="140.0" y="195" font-size="17" fill="#566074" font-weight="700" text-anchor="middle">?</text>
+<rect x="123.0" y="209" width="34" height="34" rx="6" fill="#cf3030"/>
+<text x="140.0" y="232" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">r</text>
+<rect x="123.0" y="246" width="34" height="34" rx="6" fill="#2b62c9"/>
+<text x="140.0" y="269" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">b</text>
+<rect x="123.0" y="283" width="34" height="34" rx="6" fill="#f08a1c"/>
+<text x="140.0" y="306" font-size="17" fill="#1a2230" font-weight="700" text-anchor="middle">o</text>
+<text x="140" y="350" font-size="15" fill="#b3261e" font-weight="700" text-anchor="middle">✗ Colours clash</text>
+<text x="140" y="371" font-size="14" fill="#566074" font-weight="400" text-anchor="middle">One item can't print two colours</text>
+<rect x="276" y="16" width="248" height="368" rx="10" fill="#fff" stroke="#d5dae3"/>
+<text x="400" y="44" font-size="17" fill="#1a2230" font-weight="700" text-anchor="middle">Rows of 2</text>
+<rect x="360.0" y="57" width="40" height="151" rx="9" fill="#fbe4e2" stroke="#b3261e" stroke-width="2"/>
+<rect x="400.0" y="57" width="40" height="114" rx="9" fill="#fbe4e2" stroke="#b3261e" stroke-width="2"/>
+<rect x="364.0" y="62" width="32" height="32" rx="6" fill="none" stroke="#566074" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="380.0" y="84" font-size="17" fill="#566074" font-weight="700" text-anchor="middle">?</text>
+<rect x="403.0" y="61" width="34" height="34" rx="6" fill="#cf3030"/>
+<text x="420.0" y="84" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">r</text>
+<rect x="364.0" y="99" width="32" height="32" rx="6" fill="none" stroke="#566074" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="380.0" y="121" font-size="17" fill="#566074" font-weight="700" text-anchor="middle">?</text>
+<rect x="404.0" y="99" width="32" height="32" rx="6" fill="none" stroke="#566074" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="420.0" y="121" font-size="17" fill="#566074" font-weight="700" text-anchor="middle">?</text>
+<rect x="363.0" y="135" width="34" height="34" rx="6" fill="#cf3030"/>
+<text x="380.0" y="158" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">r</text>
+<rect x="403.0" y="135" width="34" height="34" rx="6" fill="#2b62c9"/>
+<text x="420.0" y="158" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">b</text>
+<rect x="363.0" y="172" width="34" height="34" rx="6" fill="#f08a1c"/>
+<text x="380.0" y="195" font-size="17" fill="#1a2230" font-weight="700" text-anchor="middle">o</text>
+<text x="400" y="350" font-size="15" fill="#b3261e" font-weight="700" text-anchor="middle">✗ Colours clash</text>
+<text x="400" y="371" font-size="14" fill="#566074" font-weight="400" text-anchor="middle">One item can't print two colours</text>
+<rect x="536" y="16" width="248" height="368" rx="10" fill="#fff" stroke="#d5dae3"/>
+<text x="660" y="44" font-size="17" fill="#1a2230" font-weight="700" text-anchor="middle">Rows of 3</text>
+<rect x="600.0" y="57" width="40" height="114" rx="9" fill="#dff2e6" stroke="#17703f" stroke-width="2"/>
+<rect x="640.0" y="57" width="40" height="77" rx="9" fill="#dff2e6" stroke="#17703f" stroke-width="2"/>
+<rect x="680.0" y="57" width="40" height="77" rx="9" fill="#dff2e6" stroke="#17703f" stroke-width="2"/>
+<rect x="604.0" y="62" width="32" height="32" rx="6" fill="none" stroke="#566074" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="620.0" y="84" font-size="17" fill="#566074" font-weight="700" text-anchor="middle">?</text>
+<rect x="643.0" y="61" width="34" height="34" rx="6" fill="#cf3030"/>
+<text x="660.0" y="84" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">r</text>
+<rect x="684.0" y="62" width="32" height="32" rx="6" fill="none" stroke="#566074" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="700.0" y="84" font-size="17" fill="#566074" font-weight="700" text-anchor="middle">?</text>
+<rect x="604.0" y="99" width="32" height="32" rx="6" fill="none" stroke="#566074" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="620.0" y="121" font-size="17" fill="#566074" font-weight="700" text-anchor="middle">?</text>
+<rect x="643.0" y="98" width="34" height="34" rx="6" fill="#cf3030"/>
+<text x="660.0" y="121" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">r</text>
+<rect x="683.0" y="98" width="34" height="34" rx="6" fill="#2b62c9"/>
+<text x="700.0" y="121" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">b</text>
+<rect x="603.0" y="135" width="34" height="34" rx="6" fill="#f08a1c"/>
+<text x="620.0" y="158" font-size="17" fill="#1a2230" font-weight="700" text-anchor="middle">o</text>
+<text x="660" y="350" font-size="15" fill="#17703f" font-weight="700" text-anchor="middle">✓ One colour per column</text>
+<text x="660" y="371" font-size="15" fill="#1a2230" font-weight="400" text-anchor="middle">The list is orb</text>
+</svg>
