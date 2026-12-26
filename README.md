@@ -2,7 +2,7 @@
 
 I'm using [Advent of Code 2026](https://adventofcode.com/2026) primarily as a handy set of exercises to experiment with some LLM workflows and visualisations/explainers, and secondarily as a fun set of puzzles.
 
-> **Status:** draft. Days 1 to 4 are done.
+> **Status:** draft. Days 1 to 5 are done.
 
 ## Goals
 
@@ -32,7 +32,7 @@ Each explainer ends with an experiment log of what the model got right, what it 
 | 2 | Modular arithmetic and greedy choices | Done | Done | [Read](day02/README.md) | [Open](https://cianc.github.io/AoC2026/day02/viz.html) |
 | 3 | Rotating vectors and set lookups | Done | Done | [Read](day03/README.md) | [Open](https://cianc.github.io/AoC2026/day03/viz.html) |
 | 4 | Periods of a string with wildcards | Done | Done | [Read](day04/README.md) | [Open](https://cianc.github.io/AoC2026/day04/viz.html) |
-| 5 | | | | | |
+| 5 | Breadth-first search | Done | Done | [Read](day05/README.md) | [Open](https://cianc.github.io/AoC2026/day05/viz.html) |
 | 6 | | | | | |
 | 7 | | | | | |
 | 8 | | | | | |

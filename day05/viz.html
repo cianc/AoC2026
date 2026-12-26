@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: exploring only what's new</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#d5dae3;--go:#1f5fbf;--on:#fff;--seen:#dbe8fa;--seenink:#173f7d;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#3a4557;--go:#8bb8ff;--on:#12161d;--seen:#22385a;--seenink:#cfe1ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 12px;color:var(--soft);max-width:72ch}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.btns{margin:0 0 8px;font-size:.9375rem}
+kbd{font:600 .9em ui-monospace,monospace;border:1px solid var(--soft);border-radius:5px;padding:1px 6px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.grid button{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:6px;text-align:center;font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--soft);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.grid .seen{background:var(--seen);color:var(--seenink);border-color:transparent;cursor:pointer}
+.grid .new{background:var(--go);color:var(--on);font-weight:700;border-color:transparent;cursor:pointer}
+.grid .from{box-shadow:0 0 0 3px var(--ink)}
+.grid .pick{outline:3px dashed var(--ink);outline-offset:1px}
+.grid button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;font-size:.8125rem;color:var(--soft)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.cap{margin:0;min-height:8.8em}
+.cap b{display:block}
+.bars{display:flex;gap:4px;align-items:flex-end;height:96px;margin:6px 0 0}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.75rem;color:var(--soft);height:100%}
+.bars i{display:block;width:100%;background:var(--seen);border-radius:3px 3px 0 0}
+.bars .now i{background:var(--go)}
+.bars .now{color:var(--ink);font-weight:700}
+.sub{margin:10px 0 0;font-size:.875rem;color:var(--soft)}
+.path{margin:10px 0 0;min-height:3em;font-size:.9375rem}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0 14px}
+.controls button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+.controls button.main{background:var(--go);border-color:var(--go);color:var(--on);min-width:76px}
+.controls button:disabled{opacity:.45;cursor:default}
+.controls button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+#back,#next{text-transform:capitalize}
+@media (max-width:680px){main{padding:12px 10px 0}h1{font-size:1.15rem}.lead{font-size:.875rem;margin-bottom:8px}.cols{grid-template-columns:minmax(0,1fr);gap:8px}.panel{padding:8px 10px}.grid{gap:3px;max-width:330px;margin:0 auto}.grid button{font-size:.8125rem}.btns{margin-bottom:6px;font-size:.875rem}.key{margin-top:6px;font-size:.75rem;gap:2px 10px}.cap{min-height:5.8em;font-size:.9rem}.bars{height:58px}.bars div{font-size:.6875rem}.sub{margin-top:4px;font-size:.8125rem}.path{margin-top:4px;min-height:1.5em;font-size:.875rem}.wide{display:none}.controls{gap:6px;padding:8px 0}.controls button{padding:8px 9px}.controls button.main{min-width:64px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Exploring only what's new</h1>
+<p class="lead">After watching this, the reader will see that pressing buttons only from numbers that are new still finds everything, and that the search stops by itself when a round finds nothing new.</p>
+<div class="cols">
+<section class="panel"><p class="btns">Two-digit screen, buttons <kbd>5</kbd> <kbd>*3</kbd> <kbd>/2</kbd></p><div class="grid" id="grid"></div>
+<p class="key"><span><i style="background:var(--go)"></i>new this round</span><span><i style="box-shadow:inset 0 0 0 3px var(--ink)"></i>pressed from</span><span><i style="background:var(--seen)"></i>seen before</span></p></section>
+<section class="panel"><p class="cap" id="cap" aria-live="polite"></p><p class="sub">New numbers in each round</p><div class="bars" id="bars" aria-hidden="true"></div><p class="path" id="path" aria-live="polite"></p></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const BUTTONS=['5','*3','/2'],LARGEST=99;
+// press() in solution.py.
+function press(b,v){
+  if(b==='oct')return Number(v.toString(8));
+  if(b==='bksp')return Math.floor(v/10);
+  if(b.includes('->')){const [x,y]=b.split('->');return Number(String(v).replaceAll(x,y))}
+  if(b[0]==='*')return v*Number(b.slice(1));
+  if(b[0]==='/')return Math.floor(v/Number(b.slice(1)));
+  return Number(`${v}${b}`);
+}
+// reachable() in solution.py, remembering which press first reached each number.
+function search(buttons,largest){
+  const how=new Map([[0,null]]),rounds=[{from:[],fresh:[0],results:[]}];
+  let fresh=[0];
+  while(fresh.length){
+    const from=fresh,results=[],next=new Set();
+    for(const v of from)for(const b of buttons){
+      const r=press(b,v),kind=r>largest?'big':how.has(r)?'seen':'new';
+      if(kind==='new'){how.set(r,[v,b]);next.add(r)}
+      results.push({v,b,r,kind});
+    }
+    fresh=[...next].sort((a,b)=>a-b);
+    rounds.push({from,fresh,results});
+  }
+  return {how,rounds};
+}
+const {how,rounds}=search(BUTTONS,LARGEST),LAST=rounds.length-1;
+const when=new Map();rounds.forEach((r,i)=>r.fresh.forEach(v=>when.set(v,i)));
+const $=id=>document.getElementById(id);
+const path=v=>{const out=[];while(how.get(v)){const [p,b]=how.get(v);out.unshift(b);v=p}return out};
+$('grid').innerHTML=[...Array(LARGEST+1).keys()].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');
+const plural=(n,w)=>`${n} ${w}${n===1?'':w==='press'?'es':'s'}`;
+function caption(i){
+  const r=rounds[i];
+  if(!i)return '<b>Start at 0</b>Nothing has been pressed, so 0 is the only number seen.';
+  const c={new:0,seen:0,big:0};r.results.forEach(x=>c[x.kind]++);
+  const dup=c.new-r.fresh.length;
+  let t=`<b>Round ${i}: ${r.fresh.length||'nothing'} new</b>`;
+  if(r.from.length===1&&i<LAST){
+    t+=`Press every button from ${r.from[0]}. `+r.results.map(x=>`<kbd>${x.b}</kbd> gives ${x.r}`+(x.kind==='new'?', which is new':x.kind==='big'?', which is too big':', already seen')).join('. ')+'.';
+  }else{
+    t+=`${plural(r.from.length,'number')} × ${BUTTONS.length} buttons = ${plural(r.results.length,'press')}. ${c.big} went over ${LARGEST}, so the button did nothing. ${c.seen} gave a number already seen.`;
+    if(i===LAST)t+=` With nothing new to press from, the search stops. It found ${how.size} of the ${LARGEST+1} numbers.`;
+  }
+  return t;
+}
+let at=0,timer=null,picked=null;
+function show(i){
+  at=Math.max(0,Math.min(LAST,i));const r=rounds[at],from=new Set(r.from),fresh=new Set(r.fresh);
+  if(picked!==null&&!(when.get(picked)<=at))picked=null;
+  for(const b of $('grid').children){const v=+b.dataset.v,on=when.has(v)&&when.get(v)<=at;
+    b.className=(fresh.has(v)?'new':on?'seen':'')+(from.has(v)?' from':'')+(v===picked?' pick':'');
+    b.disabled=!on;b.setAttribute('aria-label',on?`${v}, found in round ${when.get(v)}`:`${v}, not reached`)}
+  $('cap').innerHTML=caption(at);
+  const most=Math.max(...rounds.map(x=>x.fresh.length));
+  $('bars').innerHTML=rounds.map((x,j)=>`<div class="${j===at?'now':''}">${j<=at?x.fresh.length:''}<i style="height:${j<=at?x.fresh.length/most*75:0}%"></i></div>`).join('');
+  $('path').innerHTML=picked===null?'Tap any number that has been reached to see how to get there.':picked===0?'0 is where the screen starts.':`To get ${picked}: `+path(picked).map(b=>`<kbd>${b}</kbd>`).join(' ');
+  $('back').disabled=at===0;$('next').disabled=at===LAST;$('pos').textContent=`${at} of ${LAST}`;
+  if(at===LAST)stop();
+}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;picked=picked===+b.dataset.v?null:+b.dataset.v;show(at)};
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer)return stop();if(at===LAST)show(0);$('play').textContent='Pause';timer=setInterval(()=>show(at+1),2200)};
+$('next').onclick=()=>{stop();show(at+1)};
+$('back').onclick=()=>{stop();show(at-1)};
+$('reset').onclick=()=>{stop();picked=null;show(0)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+show(0);
+</script>
+</body>
+</html>
