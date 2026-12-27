@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7: cancelling places that can't be found</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#dfe3ea;--go:#1f5fbf;--gobg:#e3edfb;--ok:#17703f;--no:#a34a00;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#343e4e;--go:#8bb8ff;--gobg:#22385a;--ok:#6fd49b;--no:#ffb066}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:940px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 12px;color:var(--soft);max-width:74ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+#map{display:block;width:100%;max-width:430px;margin:0 auto;touch-action:none}
+#map text{text-anchor:middle;dominant-baseline:central;font-size:15px;font-weight:700}
+#map .ax{font-size:11px;font-weight:400;fill:var(--soft)}
+#map .k{cursor:grab}
+.under{display:flex;gap:10px;align-items:center;margin:8px 0 0;font-size:.875rem;color:var(--soft)}
+h2{font-size:.875rem;margin:10px 0 4px;color:var(--soft);font-weight:600}
+.eqs{list-style:none;margin:0;padding:0;min-height:8.6em}
+.eqs li,.cur{font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:6px;font-size:1rem;min-height:2em;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.eqs li+li{margin-top:3px}
+.eqs .hot{background:var(--gobg)}
+.eqs .set{color:var(--ok);font-weight:700}
+.cur{border:2px solid var(--go);min-height:2.4em}
+.cur.none{border-color:var(--line);color:var(--soft)}
+.cap{margin:0;min-height:5.8em}
+.cap b{display:block}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0 14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+button.main{background:var(--go);border-color:var(--go);color:var(--card);min-width:76px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+#back,#next{text-transform:capitalize}
+@media (max-width:680px){main{padding:12px 10px 0}h1{font-size:1.15rem}.lead{font-size:.8125rem;margin-bottom:8px}.cols{grid-template-columns:minmax(0,1fr);gap:8px}.panel{padding:8px 10px}#map{max-width:270px}.under{margin-top:2px;font-size:.8125rem}.under button{min-height:40px;padding:5px 10px}.cap{min-height:4.4em;font-size:.875rem}h2{margin:3px 0 2px;font-size:.75rem}.eqs{min-height:7.1em}.eqs li,.cur{font-size:.875rem;min-height:1.7em;padding:1px 8px}.eqs li+li{margin-top:1px}.wide{display:none}.controls{gap:6px;padding:8px 0}.controls button{padding:8px 9px}button.main{min-width:64px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Cancelling places that can't be found</h1>
+<p class="lead">After watching this, the reader will see that K and M could be anywhere, yet subtracting one equation from another removes them and still settles X.</p>
+<div class="cols">
+<section class="panel"><svg id="map" role="img" aria-label="Map of the places A, B, K, M and X. K can be moved."></svg>
+<div class="under"><button id="move" type="button">Move K</button><span id="note" aria-live="polite">Or drag it. See which places move with it.</span></div></section>
+<section class="panel"><p class="cap" id="cap" aria-live="polite"></p><h2>Line being read</h2><div class="cur" id="cur"></div><h2>Equations kept (x, y)</h2><ul class="eqs" id="eqs"></ul></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const LINES=['X is +3,+2 from A','M is between A and K','M is between B and K','B is at 10,10'];
+// Exact fractions, as in solution.py.
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+class Fr{constructor(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;this.n=n/g;this.d=d/g}
+  plus(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d)}times(o){return new Fr(this.n*o.n,this.d*o.d)}neg(){return new Fr(-this.n,this.d)}inv(){return new Fr(this.d,this.n)}}
+const show_=f=>{const s=f.n<0?'−':'',n=Math.abs(f.n);return s+(f.d===1?n:n===1&&f.d===2?'½':`${n}/${f.d}`)};
+const pt=t=>t.split(',').map(Number);
+// equation(), Equation.add() and solve() in solution.py, recording every step.
+function equation(place,desc){
+  const w=desc.split(' ');let t,p=[0,0];
+  if(w[0]==='at'){t={[place]:1};p=pt(w[1])}else if(w[1]==='from'){t={[place]:1,[w[2]]:-1};p=pt(w[0])}else t={[place]:2,[w[1]]:-1,[w[3]]:-1};
+  return {terms:new Map(Object.entries(t).map(([k,v])=>[k,new Fr(v)])),x:new Fr(p[0]),y:new Fr(p[1])};
+}
+const copy=e=>({terms:new Map(e.terms),x:e.x,y:e.y});
+function add(e,o,k){for(const [p,a] of o.terms){const v=(e.terms.get(p)||new Fr(0)).plus(a.times(k));if(v.n)e.terms.set(p,v);else e.terms.delete(p)}e.x=e.x.plus(o.x.times(k));e.y=e.y.plus(o.y.times(k))}
+function solve(lines){
+  const doc=new Map();for(const l of lines){const i=l.indexOf(' is ');const n=l.slice(0,i);if(!doc.has(n))doc.set(n,[]);doc.get(n).push(l.slice(i+4))}
+  const used=new Map(),frames=[],snap=o=>frames.push({...o,cur:o.cur&&copy(o.cur),used:new Map([...used].map(([k,e])=>[k,copy(e)]))});
+  for(const [name,ds] of doc)for(const d of ds){
+    const e=equation(name,d),line=`${name} is ${d}`;
+    snap({kind:'read',line,cur:e});
+    for(const p of [...e.terms.keys()].filter(p=>used.has(p))){const before=new Set(e.terms.keys()),times=e.terms.get(p);add(e,used.get(p),e.terms.get(p).neg());snap({kind:'cancel',line,cur:e,place:p,times,also:[...before].filter(q=>q!==p&&!e.terms.has(q))})}
+    if(!e.terms.size)continue;
+    const [place,amount]=e.terms.entries().next().value,s={terms:new Map(),x:new Fr(0),y:new Fr(0)};add(s,e,amount.inv());
+    const hit=[];for(const [k,o] of used)if(o.terms.has(place)){add(o,s,o.terms.get(place).neg());hit.push(k)}
+    used.set(place,s);snap({kind:'keep',line,cur:null,place,hit});
+  }
+  return {frames,used};
+}
+const {frames,used}=solve(LINES),LAST=frames.length+1;
+const $=id=>document.getElementById(id);
+const settledIn=u=>new Set([...u].filter(([,e])=>e.terms.size===1).map(([k])=>k));
+function text(e){
+  let s='';for(const [p,a] of e.terms){const neg=a.n<0,m=show_(new Fr(Math.abs(a.n),a.d));s+=(s?(neg?' − ':' + '):(neg?'−':''))+(m==='1'?'':m)+p}
+  return `<span>${s||'0'}</span><span>= ${show_(e.x)}, ${show_(e.y)}</span>`;
+}
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function caption(f){
+  if(at===0)return `<b>Where is X?</b>Only B has coordinates. K is never described, and M depends on it. Move K on the map before you start: which places move, and which stay put?`;
+  if(at===LAST)return `<b>X is at ${show_(used.get('X').x)},${show_(used.get('X').y)}</b>One equation still mentions M and K together, so neither can be found. It doesn't matter, because X no longer depends on them.`;
+  if(f.kind==='read')return `<b>Read “${f.line}”</b>Write it as an equation, with every place on the left.`+(f.line.includes('between')?' Twice the middle equals the two ends added together.':'');
+  if(f.kind==='cancel')return `<b>Remove ${f.place} from it</b>${{'2':'Take away twice','1':'Take away','−1':'Add'}[show_(f.times)]} the kept equation for ${f.place}.`+(f.also.length?` ${list(f.also)} cancels as well, without ever being found.`:'');
+  const now=settledIn(f.used),was=at>1?settledIn(frames[at-2].used):new Set(),fresh=[...now].filter(p=>!was.has(p));
+  return `<b>Keep it as the equation for ${f.place}</b>`+(f.hit.length?`Remove ${f.place} from ${f.hit.length===1?'the other equation that mentions it':`the ${f.hit.length} other equations that mention it`}. `:'No other equation mentions it. ')+(fresh.length?`${list(fresh.sort())} ${fresh.length>1?'are':'is'} now settled.`:'');
+}
+// The map: any position for K fits every line, because M moves with it.
+const X0=3,X1=17,Y0=5,Y1=17,S=24,W=(X1-X0)*S+44,H=(Y1-Y0)*S+40,px=x=>30+(x-X0)*S,py=y=>12+(Y1-y)*S;
+const SPOTS=[[6,16],[16,8],[6,6],[14,16],[4,12]];let K=SPOTS[0],spot=0;
+$('map').setAttribute('viewBox',`0 0 ${W} ${H}`);
+function map(){
+  const set=at===0?new Set():settledIn(at===LAST?used:frames[at-1].used),B=[10,10],A=B,X=[13,12],M=[(A[0]+K[0])/2,(A[1]+K[1])/2];let s='';
+  for(let x=X0;x<=X1;x++)s+=`<line x1="${px(x)}" y1="${py(Y0)}" x2="${px(x)}" y2="${py(Y1)}" stroke="var(--line)"/>`+(x%2?'':`<text class="ax" x="${px(x)}" y="${H-10}">${x}</text>`);
+  for(let y=Y0;y<=Y1;y++)s+=`<line x1="${px(X0)}" y1="${py(y)}" x2="${px(X1)}" y2="${py(y)}" stroke="var(--line)"/>`+(y%2?'':`<text class="ax" x="12" y="${py(y)}">${y}</text>`);
+  s+=`<line x1="${px(B[0])}" y1="${py(B[1])}" x2="${px(K[0])}" y2="${py(K[1])}" stroke="var(--no)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  s+=`<line x1="${px(A[0])}" y1="${py(A[1])}" x2="${px(X[0])}" y2="${py(X[1])}" stroke="var(--soft)" stroke-width="2.5"/>`;
+  const dot=(p,l,free,on,w=15)=>`<g class="${l==='K'?'k':''}"><rect x="${px(p[0])-w}" y="${py(p[1])-15}" width="${2*w}" height="30" rx="15" fill="${on?'var(--ok)':'var(--card)'}" stroke="${on?'var(--ok)':free?'var(--no)':'var(--soft)'}" stroke-width="2.5" ${free?'stroke-dasharray="4 3"':''}/><text x="${px(p[0])}" y="${py(p[1])}" fill="${on?'var(--card)':'var(--ink)'}">${l}</text></g>`;
+  s+=dot(M,'M',true,false)+dot(X,'X',false,set.has('X'))+dot(B,'A B',false,set.has('A')&&set.has('B'),24)+dot(K,'K',true,false);
+  $('map').innerHTML=s;
+}
+let at=0,timer=null;
+function show(i){
+  at=Math.max(0,Math.min(LAST,i));const f=at===0||at===LAST?null:frames[at-1],u=at===0?new Map():at===LAST?used:f.used,set=settledIn(u);
+  $('cap').innerHTML=caption(f);
+  $('cur').className='cur'+(f&&f.cur?'':' none');$('cur').innerHTML=f&&f.cur?text(f.cur):'<span>none</span>';
+  $('eqs').innerHTML=[...u].map(([k,e])=>`<li class="${set.has(k)?'set':''} ${f&&(f.kind==='cancel'&&k===f.place||f.kind==='keep'&&(k===f.place||f.hit.includes(k)))?'hot':''}">${text(e)}</li>`).join('');
+  map();$('back').disabled=at===0;$('next').disabled=at===LAST;$('pos').textContent=`${at} of ${LAST}`;if(at===LAST)stop();
+}
+const told=()=>$('note').textContent=`K is at ${K.join(',')}. M moved too. A, B and X didn't.`;
+$('move').onclick=()=>{spot=(spot+1)%SPOTS.length;K=SPOTS[spot];map();told()};
+let drag=false;
+const where=e=>{const r=$('map').getBoundingClientRect(),k=W/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;return [Math.max(X0,Math.min(X1,Math.round((x-30)/S+X0))),Math.max(Y0,Math.min(Y1,Math.round(Y1-(y-12)/S)))]};
+$('map').onpointerdown=e=>{const p=where(e);if(Math.hypot(p[0]-K[0],p[1]-K[1])<1.5){drag=true;$('map').setPointerCapture(e.pointerId)}};
+$('map').onpointermove=e=>{if(drag){const p=where(e);if(p[0]!==K[0]||p[1]!==K[1]){K=p;map();told()}}};
+$('map').onpointerup=$('map').onpointercancel=()=>drag=false;
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer)return stop();if(at===LAST)show(0);$('play').textContent='Pause';timer=setInterval(()=>show(at+1),2800)};
+$('next').onclick=()=>{stop();show(at+1)};
+$('back').onclick=()=>{stop();show(at-1)};
+$('reset').onclick=()=>{stop();spot=0;K=SPOTS[0];$('note').textContent='Or drag it. See which places move with it.';show(0)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+show(0);
+</script>
+</body>
+</html>

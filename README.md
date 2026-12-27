@@ -2,7 +2,7 @@
 
 I'm using [Advent of Code 2026](https://adventofcode.com/2026) primarily as a handy set of exercises to experiment with some LLM workflows and visualisations/explainers, and secondarily as a fun set of puzzles.
 
-> **Status:** draft. Days 1 to 6 are done.
+> **Status:** draft. Days 1 to 7 are done.
 
 ## Goals
 
@@ -34,7 +34,7 @@ Each explainer ends with an experiment log of what the model got right, what it 
 | 4 | Periods of a string with wildcards | Done | Done | [Read](day04/README.md) | [Open](https://cianc.github.io/AoC2026/day04/viz.html) |
 | 5 | Breadth-first search | Done | Done | [Read](day05/README.md) | [Open](https://cianc.github.io/AoC2026/day05/viz.html) |
 | 6 | Distances in a graph and trilateration | Done | Done | [Read](day06/README.md) | [Open](https://cianc.github.io/AoC2026/day06/viz.html) |
-| 7 | | | | | |
+| 7 | Recursion and Gaussian elimination | Done | Done | [Read](day07/README.md) | [Open](https://cianc.github.io/AoC2026/day07/viz.html) |
 | 8 | | | | | |
 | 9 | | | | | |
 | 10 | | | | | |

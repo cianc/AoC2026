@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="t d"><title id="t">Three different positions for K, all with the same answer</title><desc id="d">Wherever K is put, M sits halfway between it and B. A must be at the same point as B, so X is always at 13,12.</desc><rect width="800" height="380" rx="14" fill="#f7f8fa"/>
+<rect x="14" y="14" width="252" height="296" rx="10" fill="#fff" stroke="#d5dae3"/>
+<path d="M36 296V44" stroke="#eceff4"/>
+<path d="M57 296V44" stroke="#eceff4"/>
+<path d="M78 296V44" stroke="#eceff4"/>
+<path d="M99 296V44" stroke="#eceff4"/>
+<path d="M120 296V44" stroke="#eceff4"/>
+<path d="M141 296V44" stroke="#eceff4"/>
+<path d="M162 296V44" stroke="#eceff4"/>
+<path d="M183 296V44" stroke="#eceff4"/>
+<path d="M204 296V44" stroke="#eceff4"/>
+<path d="M225 296V44" stroke="#eceff4"/>
+<path d="M246 296V44" stroke="#eceff4"/>
+<path d="M36 296H246" stroke="#eceff4"/>
+<path d="M36 275H246" stroke="#eceff4"/>
+<path d="M36 254H246" stroke="#eceff4"/>
+<path d="M36 233H246" stroke="#eceff4"/>
+<path d="M36 212H246" stroke="#eceff4"/>
+<path d="M36 191H246" stroke="#eceff4"/>
+<path d="M36 170H246" stroke="#eceff4"/>
+<path d="M36 149H246" stroke="#eceff4"/>
+<path d="M36 128H246" stroke="#eceff4"/>
+<path d="M36 107H246" stroke="#eceff4"/>
+<path d="M36 86H246" stroke="#eceff4"/>
+<path d="M36 65H246" stroke="#eceff4"/>
+<path d="M36 44H246" stroke="#eceff4"/>
+<path d="M141 191L57 65" stroke="#a34a00" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M141 191L204 149" stroke="#566074" stroke-width="2.5"/>
+<rect x="42" y="50" width="30" height="30" rx="15" fill="#fff" stroke="#a34a00" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="57" y="70" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">K</text>
+<rect x="84.0" y="113.0" width="30" height="30" rx="15" fill="#fff" stroke="#a34a00" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="99.0" y="133.0" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">M</text>
+<rect x="189" y="134" width="30" height="30" rx="15" fill="#17703f" stroke="#17703f" stroke-width="2.5" />
+<text x="204" y="154" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">X</text>
+<rect x="117" y="176" width="48" height="30" rx="15" fill="#17703f" stroke="#17703f" stroke-width="2.5" />
+<text x="141" y="196" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">A B</text>
+<rect x="274" y="14" width="252" height="296" rx="10" fill="#fff" stroke="#d5dae3"/>
+<path d="M296 296V44" stroke="#eceff4"/>
+<path d="M317 296V44" stroke="#eceff4"/>
+<path d="M338 296V44" stroke="#eceff4"/>
+<path d="M359 296V44" stroke="#eceff4"/>
+<path d="M380 296V44" stroke="#eceff4"/>
+<path d="M401 296V44" stroke="#eceff4"/>
+<path d="M422 296V44" stroke="#eceff4"/>
+<path d="M443 296V44" stroke="#eceff4"/>
+<path d="M464 296V44" stroke="#eceff4"/>
+<path d="M485 296V44" stroke="#eceff4"/>
+<path d="M506 296V44" stroke="#eceff4"/>
+<path d="M296 296H506" stroke="#eceff4"/>
+<path d="M296 275H506" stroke="#eceff4"/>
+<path d="M296 254H506" stroke="#eceff4"/>
+<path d="M296 233H506" stroke="#eceff4"/>
+<path d="M296 212H506" stroke="#eceff4"/>
+<path d="M296 191H506" stroke="#eceff4"/>
+<path d="M296 170H506" stroke="#eceff4"/>
+<path d="M296 149H506" stroke="#eceff4"/>
+<path d="M296 128H506" stroke="#eceff4"/>
+<path d="M296 107H506" stroke="#eceff4"/>
+<path d="M296 86H506" stroke="#eceff4"/>
+<path d="M296 65H506" stroke="#eceff4"/>
+<path d="M296 44H506" stroke="#eceff4"/>
+<path d="M401 191L485 254" stroke="#a34a00" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M401 191L464 149" stroke="#566074" stroke-width="2.5"/>
+<rect x="470" y="239" width="30" height="30" rx="15" fill="#fff" stroke="#a34a00" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="485" y="259" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">K</text>
+<rect x="428.0" y="207.5" width="30" height="30" rx="15" fill="#fff" stroke="#a34a00" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="443.0" y="227.5" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">M</text>
+<rect x="449" y="134" width="30" height="30" rx="15" fill="#17703f" stroke="#17703f" stroke-width="2.5" />
+<text x="464" y="154" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">X</text>
+<rect x="377" y="176" width="48" height="30" rx="15" fill="#17703f" stroke="#17703f" stroke-width="2.5" />
+<text x="401" y="196" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">A B</text>
+<rect x="534" y="14" width="252" height="296" rx="10" fill="#fff" stroke="#d5dae3"/>
+<path d="M556 296V44" stroke="#eceff4"/>
+<path d="M577 296V44" stroke="#eceff4"/>
+<path d="M598 296V44" stroke="#eceff4"/>
+<path d="M619 296V44" stroke="#eceff4"/>
+<path d="M640 296V44" stroke="#eceff4"/>
+<path d="M661 296V44" stroke="#eceff4"/>
+<path d="M682 296V44" stroke="#eceff4"/>
+<path d="M703 296V44" stroke="#eceff4"/>
+<path d="M724 296V44" stroke="#eceff4"/>
+<path d="M745 296V44" stroke="#eceff4"/>
+<path d="M766 296V44" stroke="#eceff4"/>
+<path d="M556 296H766" stroke="#eceff4"/>
+<path d="M556 275H766" stroke="#eceff4"/>
+<path d="M556 254H766" stroke="#eceff4"/>
+<path d="M556 233H766" stroke="#eceff4"/>
+<path d="M556 212H766" stroke="#eceff4"/>
+<path d="M556 191H766" stroke="#eceff4"/>
+<path d="M556 170H766" stroke="#eceff4"/>
+<path d="M556 149H766" stroke="#eceff4"/>
+<path d="M556 128H766" stroke="#eceff4"/>
+<path d="M556 107H766" stroke="#eceff4"/>
+<path d="M556 86H766" stroke="#eceff4"/>
+<path d="M556 65H766" stroke="#eceff4"/>
+<path d="M556 44H766" stroke="#eceff4"/>
+<path d="M661 191L577 275" stroke="#a34a00" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M661 191L724 149" stroke="#566074" stroke-width="2.5"/>
+<rect x="562" y="260" width="30" height="30" rx="15" fill="#fff" stroke="#a34a00" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="577" y="280" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">K</text>
+<rect x="604.0" y="218.0" width="30" height="30" rx="15" fill="#fff" stroke="#a34a00" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="619.0" y="238.0" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">M</text>
+<rect x="709" y="134" width="30" height="30" rx="15" fill="#17703f" stroke="#17703f" stroke-width="2.5" />
+<text x="724" y="154" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">X</text>
+<rect x="637" y="176" width="48" height="30" rx="15" fill="#17703f" stroke="#17703f" stroke-width="2.5" />
+<text x="661" y="196" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">A B</text>
+<text x="400" y="338" font-size="16" fill="#1a2230" font-weight="600" text-anchor="middle">K could be anywhere, and M moves with it. A and B stay together, so X never moves.</text>
+<text x="400" y="362" font-size="16" fill="#17703f" font-weight="700" text-anchor="middle">X is at 13,12 every time</text>
+</svg>
