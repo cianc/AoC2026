@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9: using the whole loop to settle a tile</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#d5dae3;--go:#1f5fbf;--ok:#17703f;--no:#b3261e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#3a4557;--go:#8bb8ff;--ok:#6fd49b;--no:#ff9b93}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:940px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 12px;color:var(--soft);max-width:76ch}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+#map{display:block;width:100%;max-width:470px;margin:0 auto}
+#map text{text-anchor:middle;dominant-baseline:central;font-weight:700}
+.key{margin:8px 0 0;font-size:.8125rem;color:var(--soft)}
+.cap{margin:0 0 10px;min-height:7.4em}
+.cap b{display:block}
+.sides{list-style:none;margin:0 0 10px;padding:0;min-height:9.4em}
+.sides li{display:grid;grid-template-columns:3.4em 1fr;gap:8px;padding:4px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.must{color:var(--ok)}.cant{color:var(--no)}.loop{font-weight:700}
+.count{margin:0;font-size:.9375rem}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0 14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+button.main{background:var(--go);border-color:var(--go);color:var(--card);min-width:76px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+#back,#next{text-transform:capitalize}
+@media (max-width:680px){main{padding:12px 10px 0}h1{font-size:1.15rem}.lead{font-size:.8125rem;margin-bottom:8px}.cols{grid-template-columns:minmax(0,1fr);gap:8px}.panel{padding:8px 10px}#map{max-width:330px}.key{margin-top:4px;font-size:.75rem}.cap{min-height:5.7em;font-size:.875rem;margin-bottom:4px}.sides{min-height:7em;margin-bottom:4px}.sides li{font-size:.8125rem;padding:2px 0}.count{font-size:.8125rem}.wide{display:none}.controls{gap:6px;padding:8px 0}.controls button{padding:8px 9px}button.main{min-width:64px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Using the whole loop to settle a tile</h1>
+<p class="lead">After watching this, the reader will see that neighbours alone can leave a board stuck, and that knowing which ends belong to the same wire rules out enough shapes to finish it.</p>
+<div class="cols">
+<section class="panel"><svg id="map" role="img" aria-label="The board, with each piece of wire in its own colour and letter"></svg>
+<p class="key">Each piece of wire has its own colour and letter. ? is a damaged tile. A grey block is an obstruction.</p></section>
+<section class="panel"><p class="cap" id="cap" aria-live="polite"></p><ul class="sides" id="sides"></ul><p class="count" id="count"></p></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const BOARD=['#..#F.','FJ....','L.-...','F...J|','....-.'];
+const SIDES=[['up',-1,0],['right',0,1],['down',1,0],['left',0,-1]];
+const CONNECTS={'|':[0,2],'-':[1,3],F:[1,2],7:[2,3],L:[0,1],J:[0,3]},ORDER=['|','-','F','7','L','J'];
+// Wires, fitting() and repair() in solution.py. This version uses only the neighbour
+// rules until they stall, then adds the loop rule, so that the two can be told apart.
+function solve(rows){
+  const H=rows.length,W=rows[0].length,b=rows.map(r=>[...r]),id=(r,c)=>r*W+c,rc=p=>[Math.floor(p/W),p%W];
+  const get=(r,c)=>r<0||c<0||r>=H||c>=W?'#':b[r][c],cells=[];
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++)if(b[r][c]!=='#')cells.push(id(r,c));
+  const wire=new Map(cells.map(p=>[p,p])),tiles=new Map(cells.map(p=>[p,[p]]));
+  const join=(a,c)=>{let x=wire.get(a),y=wire.get(c);if(x===y)return [];if(tiles.get(x).length<tiles.get(y).length)[x,y]=[y,x];const m=tiles.get(y);tiles.delete(y);for(const t of m)wire.set(t,x);tiles.get(x).push(...m);return m};
+  const connect=p=>{const [r,c]=rc(p),m=[];for(const s of CONNECTS[b[r][c]]){const q=[r+SIDES[s][1],c+SIDES[s][2]];if(get(...q)!=='#')m.push(...join(p,id(...q)))}return m};
+  const look=(p,loop)=>{const [r,c]=rc(p);return SIDES.map(([,dr,dc],s)=>{const n=get(r+dr,c+dc),off=r+dr<0||c+dc<0||r+dr>=H||c+dc>=W;
+    if(n==='.'){const q=id(r+dr,c+dc);return loop&&wire.get(p)===wire.get(q)&&tiles.get(wire.get(p)).length<cells.length?{v:0,why:'same wire, so this would close a loop',loop:true}:{v:null,why:'damaged, so unknown'}}
+    const y=n!=='#'&&CONNECTS[n].includes((s+2)%4);return {v:y?1:0,why:off?'edge of the board':n==='#'?'obstruction':y?`${n} connects to it`:`${n} doesn't connect this way`}})};
+  const frames=[],left=()=>b.flat().filter(t=>t==='.').length,snap=o=>frames.push({b:b.map(r=>[...r]),wire:new Map(wire),left:left(),...o});
+  for(const p of cells)if(get(...rc(p))!=='.')connect(p);
+  snap({kind:'start'});
+  for(const loop of [false,true]){
+    let todo=cells.filter(p=>get(...rc(p))==='.').reverse();
+    while(todo.length){
+      const p=todo.pop(),[r,c]=rc(p);if(b[r][c]!=='.')continue;
+      const sides=look(p,loop),fit=ORDER.filter(k=>sides.every((x,s)=>x.v===null||CONNECTS[k].includes(s)===!!x.v));
+      if(!fit.length)return {frames,b,bad:true};
+      if(fit.length>1)continue;
+      b[r][c]=fit[0];const moved=connect(p);snap({kind:'fill',p,shape:fit[0],sides,loop});
+      for(const x of [p,...moved]){const [a,d]=rc(x);for(const [e,f] of [[0,0],...SIDES.map(s=>[s[1],s[2]])])if(get(a+e,d+f)==='.')todo.push(id(a+e,d+f))}
+    }
+    if(!loop&&left())snap({kind:'stall'});
+  }
+  snap({kind:'end'});return {frames,b};
+}
+const {frames}=solve(BOARD),LAST=frames.length-1,H=BOARD.length,W=BOARD[0].length;
+const HUES=['#3f7fe0','#e07b1a','#2a9d5c','#c0479b','#8a63d2','#b58900','#0e9aa7','#d64545','#7a8b2f','#5b6b8c'];
+// Give each wire id a fixed colour and letter the first time it holds two tiles.
+const look2=new Map();for(const f of frames){const n=new Map();for(const w of f.wire.values())n.set(w,(n.get(w)||0)+1);for(const [w,k] of n)if(k>1&&!look2.has(w))look2.set(w,look2.size)}
+const $=id=>document.getElementById(id),S=64;
+$('map').setAttribute('viewBox',`0 0 ${W*S+4} ${H*S+4}`);
+function map(f){
+  const size=new Map();for(const w of f.wire.values())size.set(w,(size.get(w)||0)+1);let s='';
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+    const x=c*S+2,y=r*S+2,t=f.b[r][c],p=r*W+c,w=f.wire.get(p),on=w!==undefined&&size.get(w)>1,k=look2.get(w),hue=on?HUES[k%HUES.length]:'var(--soft)',cx=x+S/2,cy=y+S/2;
+    s+=`<rect x="${x+1}" y="${y+1}" width="${S-2}" height="${S-2}" rx="5" fill="${t==='#'?'var(--soft)':'var(--card)'}" fill-opacity="${t==='#'?.55:1}" stroke="var(--line)"/>`;
+    if(t==='#')continue;
+    if(t==='.')s+=`<rect x="${x+8}" y="${y+8}" width="${S-16}" height="${S-16}" rx="6" fill="${on?hue:'none'}" fill-opacity=".22" stroke="${on?hue:'var(--soft)'}" stroke-width="2" stroke-dasharray="5 4"/><text x="${cx}" y="${cy}" font-size="20" fill="var(--ink)">?${on?`<tspan font-size="13" dx="2">${String.fromCharCode(65+k)}</tspan>`:''}</text>`;
+    else{const [a,b]=CONNECTS[t].map(q=>[cx+SIDES[q][2]*S/2,cy+SIDES[q][1]*S/2]);s+=`<path d="M${a} Q${cx},${cy} ${b}" fill="none" stroke="${hue}" stroke-width="13"/><circle cx="${cx-(t==='F'||t==='L'?-6:t==='7'||t==='J'?6:0)}" cy="${cy+(t==='F'||t==='7'?6:t==='L'||t==='J'?-6:0)}" r="10" fill="var(--card)" stroke="${hue}" stroke-width="2"/><text x="${cx-(t==='F'||t==='L'?-6:t==='7'||t==='J'?6:0)}" y="${cy+(t==='F'||t==='7'?6:t==='L'||t==='J'?-6:0)+.5}" font-size="12" fill="var(--ink)">${on?String.fromCharCode(65+k):''}</text>`}
+  }
+  if(f.kind==='fill'){const r=Math.floor(f.p/W),c=f.p%W,x=c*S+2,y=r*S+2;s+=`<rect x="${x}" y="${y}" width="${S}" height="${S}" rx="6" fill="none" stroke="var(--ink)" stroke-width="4"/>`;
+    f.sides.forEach((q,i)=>{if(q.loop){const mx=x+S/2+SIDES[i][2]*S/2,my=y+S/2+SIDES[i][1]*S/2;s+=`<circle cx="${mx}" cy="${my}" r="11" fill="var(--no)"/><text x="${mx}" y="${my}" font-size="15" fill="var(--card)">✗</text>`}})}
+  $('map').innerHTML=s;return [...size.values()].filter(v=>v>1).length+[...size.values()].filter(v=>v===1).length;
+}
+const NAME={'|':'|','-':'-',F:'F',7:'7',L:'L',J:'J'};
+function caption(f){
+  if(f.kind==='start')return `<b>A damaged board</b>Known shapes that connect are already one wire, with one colour. A damaged tile next to a connecting shape is on that wire too, even though its own shape isn't known.`;
+  if(f.kind==='stall')return `<b>Stuck, with ${f.left} tiles left</b>Every remaining tile still has at least two shapes that fit its neighbours. Now add the new fact: all the wire must form one loop.`;
+  if(f.kind==='end')return `<b>One wire, one loop</b>Every tile is settled, and nothing had to be guessed.`;
+  const r=Math.floor(f.p/W)+1,c=f.p%W+1,l=f.sides.some(s=>s.loop);
+  return `<b>Row ${r}, column ${c} is ${NAME[f.shape]}</b>`+(l?'At the ✗, both tiles are on the same wire. Joining them would close a loop that leaves tiles out, so that side is ruled out and only one shape is left.':'Its neighbours leave only one shape. '+(f.loop?'No loop rule was needed for this one.':''));
+}
+let at=0,timer=null;
+function show(i){
+  at=Math.max(0,Math.min(LAST,i));const f=frames[at],n=map(f);
+  $('cap').innerHTML=caption(f);
+  $('sides').innerHTML=(f.sides||[]).map((s,j)=>`<li><span>${SIDES[j][0][0].toUpperCase()+SIDES[j][0].slice(1)}</span><span class="${s.v===1?'must':s.v===0?'cant':''} ${s.loop?'loop':''}">${s.v===1?'✓ must: ':s.v===0?'✗ can’t: ':'? '}${s.why}</span></li>`).join('');
+  $('count').innerHTML=`Damaged tiles left: <b>${f.left}</b> · Separate wires: <b>${n}</b>`;
+  $('back').disabled=at===0;$('next').disabled=at===LAST;$('pos').textContent=`${at} of ${LAST}`;if(at===LAST)stop();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer)return stop();if(at===LAST)show(0);$('play').textContent='Pause';timer=setInterval(()=>show(at+1),1900)};
+$('next').onclick=()=>{stop();show(at+1)};
+$('back').onclick=()=>{stop();show(at-1)};
+$('reset').onclick=()=>{stop();show(0)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+show(0);
+</script>
+</body>
+</html>
