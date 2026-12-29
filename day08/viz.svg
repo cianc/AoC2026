@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="t d"><title id="t">Tracing letters back to the seed</title><desc id="d">On the left, letter 37 is a copy of letter 10, then 7, 5 and 3, which is z in the seed. On the right, letter 100 trillion reaches the seed in 8 hops: 100,000,000,000,000, 26,534,455, 12,088, 160, 32, 15, 8, 4, 1.</desc><defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1f5fbf"/></marker></defs><rect width="800" height="424" rx="14" fill="#f7f8fa"/><rect x="14" y="14" width="384" height="396" rx="10" fill="#fff" stroke="#d5dae3"/><rect x="408" y="14" width="378" height="396" rx="10" fill="#fff" stroke="#d5dae3"/>
+<text x="206" y="40" font-size="16" fill="#1a2230" font-weight="700" text-anchor="middle">Letter 37, one row per step</text>
+<text x="28" y="76.0" font-size="13" fill="#566074" font-weight="400" text-anchor="start">Seed</text>
+<rect x="84" y="54.0" width="34" height="34" rx="6" fill="#fff" stroke="#17703f" stroke-width="2"/>
+<text x="101" y="70.0" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">x</text>
+<text x="101" y="83.0" font-size="10" fill="#566074" font-weight="400" text-anchor="middle">1</text>
+<rect x="122" y="54.0" width="34" height="34" rx="6" fill="#fff" stroke="#17703f" stroke-width="2"/>
+<text x="139" y="70.0" font-size="15" fill="#1a2230" font-weight="700" text-anchor="middle">y</text>
+<text x="139" y="83.0" font-size="10" fill="#566074" font-weight="400" text-anchor="middle">2</text>
+<rect x="160" y="54.0" width="34" height="34" rx="6" fill="#17703f" stroke="#17703f" stroke-width="2"/>
+<text x="177" y="70.0" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">z</text>
+<text x="177" y="83.0" font-size="10" fill="#fff" font-weight="400" text-anchor="middle">3</text>
+<text x="28" y="114.5" font-size="13" fill="#566074" font-weight="400" text-anchor="start">Step 1</text>
+<rect x="84" y="92.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="101" y="114.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">4</text>
+<text x="28" y="153.0" font-size="13" fill="#566074" font-weight="400" text-anchor="start">Step 2</text>
+<rect x="84" y="131.0" width="34" height="34" rx="6" fill="#17703f" stroke="#17703f" stroke-width="2"/>
+<text x="101" y="147.0" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">z</text>
+<text x="101" y="160.0" font-size="10" fill="#fff" font-weight="400" text-anchor="middle">5</text>
+<rect x="122" y="131.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="139" y="153.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">6</text>
+<text x="28" y="191.5" font-size="13" fill="#566074" font-weight="400" text-anchor="start">Step 3</text>
+<rect x="84" y="169.5" width="34" height="34" rx="6" fill="#17703f" stroke="#17703f" stroke-width="2"/>
+<text x="101" y="185.5" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">z</text>
+<text x="101" y="198.5" font-size="10" fill="#fff" font-weight="400" text-anchor="middle">7</text>
+<rect x="122" y="169.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="139" y="191.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">8</text>
+<rect x="160" y="169.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="177" y="191.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">9</text>
+<text x="28" y="230.0" font-size="13" fill="#566074" font-weight="400" text-anchor="start">Step 4</text>
+<rect x="84" y="208.0" width="34" height="34" rx="6" fill="#17703f" stroke="#17703f" stroke-width="2"/>
+<text x="101" y="224.0" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">z</text>
+<text x="101" y="237.0" font-size="10" fill="#fff" font-weight="400" text-anchor="middle">10</text>
+<rect x="122" y="208.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="139" y="230.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">11</text>
+<rect x="160" y="208.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="177" y="230.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">12</text>
+<rect x="198" y="208.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="215" y="230.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">13</text>
+<text x="28" y="268.5" font-size="13" fill="#566074" font-weight="400" text-anchor="start">Step 5</text>
+<rect x="84" y="246.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="101" y="268.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">14</text>
+<rect x="122" y="246.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="139" y="268.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">15</text>
+<rect x="160" y="246.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="177" y="268.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">16</text>
+<rect x="198" y="246.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="215" y="268.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">17</text>
+<rect x="236" y="246.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="253" y="268.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">18</text>
+<text x="28" y="307.0" font-size="13" fill="#566074" font-weight="400" text-anchor="start">Step 6</text>
+<rect x="84" y="285.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="101" y="307.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">19</text>
+<rect x="122" y="285.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="139" y="307.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">20</text>
+<rect x="160" y="285.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="177" y="307.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">21</text>
+<rect x="198" y="285.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="215" y="307.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">22</text>
+<rect x="236" y="285.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="253" y="307.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">23</text>
+<rect x="274" y="285.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="291" y="307.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">24</text>
+<text x="28" y="345.5" font-size="13" fill="#566074" font-weight="400" text-anchor="start">Step 7</text>
+<rect x="84" y="323.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="101" y="345.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">25</text>
+<rect x="122" y="323.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="139" y="345.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">26</text>
+<rect x="160" y="323.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="177" y="345.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">27</text>
+<rect x="198" y="323.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="215" y="345.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">28</text>
+<rect x="236" y="323.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="253" y="345.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">29</text>
+<rect x="274" y="323.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="291" y="345.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">30</text>
+<rect x="312" y="323.5" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="329" y="345.5" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">31</text>
+<text x="28" y="384.0" font-size="13" fill="#566074" font-weight="400" text-anchor="start">Step 8</text>
+<rect x="84" y="362.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="101" y="384.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">32</text>
+<rect x="122" y="362.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="139" y="384.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">33</text>
+<rect x="160" y="362.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="177" y="384.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">34</text>
+<rect x="198" y="362.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="215" y="384.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">35</text>
+<rect x="236" y="362.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="253" y="384.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">36</text>
+<rect x="274" y="362.0" width="34" height="34" rx="6" fill="#17703f" stroke="#17703f" stroke-width="2"/>
+<text x="291" y="378.0" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">z</text>
+<text x="291" y="391.0" font-size="10" fill="#fff" font-weight="400" text-anchor="middle">37</text>
+<rect x="312" y="362.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="329" y="384.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">38</text>
+<rect x="350" y="362.0" width="34" height="34" rx="6" fill="#fff" stroke="#d5dae3" stroke-width="1"/>
+<text x="367" y="384.0" font-size="12" fill="#8a93a5" font-weight="400" text-anchor="middle">39</text>
+<line x1="277.0" y1="367.7" x2="115.0" y2="236.3" stroke="#1f5fbf" stroke-width="3.5" marker-end="url(#h)"/>
+<line x1="101.0" y1="208.8" x2="101.0" y2="202.8" stroke="#1f5fbf" stroke-width="3.5" marker-end="url(#h)"/>
+<line x1="101.0" y1="170.2" x2="101.0" y2="164.2" stroke="#1f5fbf" stroke-width="3.5" marker-end="url(#h)"/>
+<line x1="113.6" y1="135.2" x2="164.4" y2="83.8" stroke="#1f5fbf" stroke-width="3.5" marker-end="url(#h)"/>
+<text x="597" y="40" font-size="16" fill="#1a2230" font-weight="700" text-anchor="middle">Letter 100 trillion, in 8 hops</text>
+<text x="588" y="81" font-size="14" fill="#1a2230" font-weight="700" text-anchor="end">100,000,000,000,000</text>
+<rect x="600" y="69" width="170" height="15" rx="3" fill="#1f5fbf"/>
+<text x="588" y="117" font-size="14" fill="#1a2230" font-weight="400" text-anchor="end">26,534,455</text>
+<rect x="600" y="105" width="92" height="15" rx="3" fill="#1f5fbf"/>
+<text x="588" y="153" font-size="14" fill="#1a2230" font-weight="400" text-anchor="end">12,088</text>
+<rect x="600" y="141" width="53" height="15" rx="3" fill="#1f5fbf"/>
+<text x="588" y="189" font-size="14" fill="#1a2230" font-weight="400" text-anchor="end">160</text>
+<rect x="600" y="177" width="30" height="15" rx="3" fill="#1f5fbf"/>
+<text x="588" y="225" font-size="14" fill="#1a2230" font-weight="400" text-anchor="end">32</text>
+<rect x="600" y="213" width="22" height="15" rx="3" fill="#1f5fbf"/>
+<text x="588" y="261" font-size="14" fill="#1a2230" font-weight="400" text-anchor="end">15</text>
+<rect x="600" y="249" width="18" height="15" rx="3" fill="#1f5fbf"/>
+<text x="588" y="297" font-size="14" fill="#1a2230" font-weight="400" text-anchor="end">8</text>
+<rect x="600" y="285" width="15" height="15" rx="3" fill="#1f5fbf"/>
+<text x="588" y="333" font-size="14" fill="#1a2230" font-weight="400" text-anchor="end">4</text>
+<rect x="600" y="321" width="11" height="15" rx="3" fill="#1f5fbf"/>
+<text x="588" y="369" font-size="14" fill="#1a2230" font-weight="700" text-anchor="end">1</text>
+<rect x="600" y="357" width="6" height="15" rx="3" fill="#17703f"/>
+<text x="614" y="369" font-size="13" fill="#17703f" font-weight="700" text-anchor="start">in the seed</text>
+<text x="597" y="396" font-size="13" fill="#566074" font-weight="400" text-anchor="middle">Each bar shows the number of digits</text>
+</svg>

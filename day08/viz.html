@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8: tracing a letter back to the seed</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#d5dae3;--go:#1f5fbf;--gobg:#dbe8fa;--ok:#17703f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#3a4557;--go:#8bb8ff;--gobg:#22385a;--ok:#6fd49b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:940px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 10px;color:var(--soft);max-width:76ch}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:0}
+#map{display:block;width:100%;max-width:470px;margin:0 auto}
+#map text{text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+#map .lab{text-anchor:start;font-size:12px;fill:var(--soft)}
+#map .cell{cursor:pointer}
+#map .cell:focus{outline:none}#map .cell:focus-visible rect{stroke:var(--ink);stroke-width:4}
+.cap{margin:0 0 8px;min-height:7.4em}
+.cap b{display:block}
+h2{font-size:.875rem;color:var(--soft);font-weight:600;margin:0 0 4px}
+.hops{list-style:none;margin:0;padding:0;min-height:15.5em}
+.hops li{display:grid;grid-template-columns:10.6em 1fr;gap:10px;align-items:center;min-height:1.7em;font-variant-numeric:tabular-nums}
+.hops .num{text-align:right}
+.hops i{display:block;height:13px;border-radius:3px;background:var(--gobg);border:1.5px solid var(--go)}
+.hops .now{font-weight:700}.hops .now i{background:var(--go)}
+.hops .seed i{background:var(--ok);border-color:var(--ok)}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+.pick button[aria-pressed=true]{border:2px solid var(--go);color:var(--go);font-weight:600}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0 14px}
+button.main{background:var(--go);border-color:var(--go);color:var(--card);min-width:76px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+#back,#next{text-transform:capitalize}
+@media (max-width:680px){main{padding:10px 10px 0}h1{font-size:1.1rem;margin-bottom:3px}.lead{font-size:.8125rem;margin-bottom:6px}.pick{gap:6px;margin-bottom:6px}.pick button{font-size:.8125rem;padding:5px 9px;min-height:40px}.cols{grid-template-columns:minmax(0,1fr);gap:6px}.panel{padding:6px 10px}#map{max-width:300px}.cap{font-size:.875rem;min-height:5.8em;margin-bottom:2px}h2{font-size:.75rem;margin:0}.hops{min-height:11.6em}.hops li{font-size:.8125rem;min-height:1.6em;grid-template-columns:11.4em 1fr}.hops i{height:9px}.wide{display:none}.controls{gap:6px;padding:7px 0}.controls button{padding:8px 9px}button.main{min-width:64px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tracing a letter back to the seed</h1>
+<p class="lead">After watching this, the reader will see that every letter is a copy of an earlier one, so any letter can be traced back to the seed in a few hops, without building the string.</p>
+<div class="pick" id="pick" role="group" aria-label="Letter to trace"></div>
+<div class="cols">
+<section class="panel"><svg id="map" role="group" aria-label="The first 39 positions of the string, one row for each step"></svg></section>
+<section class="panel"><p class="cap" id="cap" aria-live="polite"></p><h2>Position after each hop, with a bar for its digits</h2><ul class="hops" id="hops"></ul></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const SEED='xyz',ROWS=8,CHOICES=[[37,'Letter 37'],[1e6,'1 million'],[1e14,'100 trillion']];
+function isqrt(n){let r=Math.floor(Math.sqrt(n));while(r*r>n)r--;while((r+1)*(r+1)<=n)r++;return r}
+// source() in solution.py, also returning the step.
+function hop(p,s){const step=Math.floor((isqrt(8*(p-s)-7)+1)/2),before=s+step*(step-1)/2;return {step,before,to:2*step+before-p}}
+function trace(p,seed){const t=[{p}];while(p>seed.length){const h=hop(p,seed.length);Object.assign(t[t.length-1],h);p=h.to;t.push({p})}return t}
+const letter=(p,seed)=>{const t=trace(p,seed);return seed[t[t.length-1].p-1]};
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-GB');
+const C=38,LX=62,rowOf=p=>p<=SEED.length?0:hop(p,SEED.length).step,TOTAL=SEED.length+ROWS*(ROWS+1)/2;
+const xy=p=>{const r=rowOf(p),i=r?p-hop(p,SEED.length).before-1:p-1;return [LX+i*C+C/2,r*(C+3)+C/2+2]};
+$('map').setAttribute('viewBox',`0 0 ${LX+ROWS*C+6} ${(ROWS+1)*(C+3)+4}`);
+$('pick').innerHTML=CHOICES.map(([p,t])=>`<button type="button" data-p="${p}">${t}</button>`).join('')+'<span style="align-self:center;color:var(--soft);font-size:.8125rem">or tap a square</span>';
+let start=37,path=trace(start,SEED),at=0,timer=null;
+function map(){
+  const done=at===path.length,cur=done?null:path[at],seen=path.slice(0,done?path.length:at+1).map(h=>h.p),LET=SEED[path[path.length-1].p-1];
+  const from=cur&&cur.step?[cur.step,2*cur.step-1]:null;let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--go)"/></marker></defs>';
+  for(let r=0;r<=ROWS;r++)s+=`<text class="lab" x="2" y="${r*(C+3)+C/2+2}">${r?'Step '+r:'Seed'}</text>`;
+  for(let p=1;p<=TOTAL;p++){const [x,y]=xy(p),on=seen.includes(p),now=cur&&p===cur.p,range=from&&p>=from[0]&&p<=from[1],seed=p<=SEED.length;
+    s+=`<g class="cell" data-p="${p}" tabindex="${p===start||(start>TOTAL&&p===1)?0:-1}" role="button" aria-label="Trace letter ${p}"><rect x="${x-C/2+1.5}" y="${y-C/2+1.5}" width="${C-3}" height="${C-3}" rx="6" fill="${now?'var(--go)':on?'var(--ok)':range?'var(--gobg)':'var(--card)'}" stroke="${range?'var(--go)':seed?'var(--ok)':'var(--line)'}" stroke-width="${range||seed?2:1}"/>`+
+    (seed||done&&on?`<text x="${x}" y="${y-5}" font-size="16" font-weight="700" fill="${on||now?'var(--card)':'var(--ink)'}">${seed?SEED[p-1]:LET}</text><text x="${x}" y="${y+10}" font-size="9.5" fill="${on||now?'var(--card)':'var(--soft)'}">${p}</text>`:`<text x="${x}" y="${y}" font-size="13" ${on||now?'font-weight="700"':''} fill="${on||now?'var(--card)':'var(--soft)'}">${p}</text>`)+'</g>'}
+  const n=done?path.length-1:at;
+  for(let i=0;i<n;i++){if(path[i].p>TOTAL)continue;const [x1,y1]=xy(path[i].p),[x2,y2]=xy(path[i+1].p),L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,g=Math.min(18,L/2-3);s+=`<line x1="${x1+ux*g}" y1="${y1+uy*g}" x2="${x2-ux*g}" y2="${y2-uy*g}" stroke="var(--go)" stroke-width="3.5" marker-end="url(#ah)" pointer-events="none"/>`}
+  $('map').innerHTML=s;
+}
+function caption(){
+  if(at===path.length)return `<b>Letter ${fmt(start)} is ${letter(start,SEED)}</b>`+(path.length===1?'It is in the seed, so no hops were needed.':`It took ${path.length-1} hop${path.length===2?'':'s'}, and every letter on the way is the same one. `+(start>TOTAL?'Nothing between them was ever built.':'None of the other letters had to be worked out.'));
+  const h=path[at],lead=at?`<b>Hop ${at}: letter ${fmt(h.p)}</b>`:`<b>What is letter ${fmt(h.p)}?</b>`;
+  if(!h.step)return lead+`This one is in the seed, so it can be read directly: ${SEED[h.p-1]}.`;
+  const a=h.p-h.before,ord=h.step===1?'only':a===1?'first':a===h.step?'last':'';
+  return lead+`Step ${fmt(h.step)} added it. That step copied letter${h.step===1?' 1':`s ${fmt(h.step)} to ${fmt(2*h.step-1)}`}${h.step>1?' in reverse':''}. This is the ${ord||fmt(a)+(a%100>10&&a%100<14?'th':['th','st','nd','rd'][a%10]||'th')} letter it added, so it is a copy of letter ${fmt(h.to)}.`;
+}
+function show(i){
+  at=Math.max(0,Math.min(path.length,i));map();$('cap').innerHTML=caption();
+  const most=Math.log10(start)+.35,upto=Math.min(at,path.length-1);
+  $('hops').innerHTML=path.slice(0,upto+1).map((h,j)=>`<li class="${j===at?'now':''} ${h.step?'':'seed'}"><span class="num">${fmt(h.p)}</span><i style="width:${Math.max(3,(Math.log10(h.p)+.35)/most*100)}%"></i></li>`).join('');
+  $('back').disabled=at===0;$('next').disabled=at===path.length;$('pos').textContent=`${at} of ${path.length}`;
+  for(const b of $('pick').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.p===start);
+  if(at===path.length)stop();
+}
+function choose(p){stop();start=p;path=trace(p,SEED);show(0)}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.p)};
+$('map').onclick=e=>{const c=e.target.closest('.cell');if(c)choose(+c.dataset.p)};
+$('map').onkeydown=e=>{const c=e.target.closest('.cell');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choose(+c.dataset.p)}};
+$('play').onclick=()=>{if(timer)return stop();if(at===path.length)show(0);$('play').textContent='Pause';timer=setInterval(()=>show(at+1),2600)};
+$('next').onclick=()=>{stop();show(at+1)};
+$('back').onclick=()=>{stop();show(at-1)};
+$('reset').onclick=()=>choose(37);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+show(0);
+</script>
+</body>
+</html>
