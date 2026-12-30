@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11: running a program backwards</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#d5dae3;--wall:#8f99aa;--go:#1f5fbf;--gobg:#cfe0fb;--skip:#a34a00;--skipbg:#ffe2c4;--ok:#17703f;--okbg:#c9ecd7;--no:#8a94a6;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#3a4557;--wall:#5b677c;--go:#8bb8ff;--gobg:#24406e;--skip:#ffb066;--skipbg:#5c3a17;--ok:#6fd49b;--okbg:#1e5236;--no:#7f8aa0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:18px 16px 0}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 12px;color:var(--soft);max-width:78ch}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+#map{display:block;width:100%}
+#map text{dominant-baseline:central;fill:var(--ink)}
+#map .n{text-anchor:middle;font-size:11px;font-variant-numeric:tabular-nums}
+#map .code{font:600 11.5px ui-monospace,Menlo,Consolas,monospace;paint-order:stroke;stroke-width:5px;stroke-linejoin:round}
+#map .side{font-size:11px;fill:var(--soft)}
+#map .start{cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:.8125rem;color:var(--soft)}
+.key i{display:inline-block;width:20px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:2px solid}
+.key .r{border-color:var(--go);background:var(--gobg)}.key .s{border-color:var(--skip);border-style:dashed;background:var(--skipbg)}.key .k{border-color:var(--ok);background:var(--okbg)}.key .x{border-color:var(--no);background:linear-gradient(to top right,transparent 44%,var(--no) 44% 56%,transparent 56%)}
+.cap{margin:0 0 10px;min-height:8.8em}
+.cap b{display:block}
+table{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums;margin-bottom:12px}
+th{font-weight:600;color:var(--soft);font-size:.8125rem}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.try{display:flex;gap:8px;align-items:center}
+.try b{min-width:1.6em;text-align:center;font-size:1.1rem}
+.try button{min-width:44px;padding:6px}
+.log{margin:6px 0 0;font-size:.9375rem;min-height:3em}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0 14px}
+button.main{background:var(--go);border-color:var(--go);color:var(--card)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+#back,#next{text-transform:capitalize}
+@media (max-width:680px){main{padding:10px 10px 0}h1{font-size:1.1rem;margin-bottom:3px}.lead{font-size:.8125rem;margin-bottom:6px}.cols{grid-template-columns:minmax(0,1fr);gap:6px}.panel{padding:8px 10px}.key{font-size:.75rem;gap:2px 10px;margin-top:4px}.cap{font-size:.875rem;min-height:7.4em;margin-bottom:2px}table{font-size:.8125rem;margin-bottom:6px}th,td{padding:2px 4px}.try{font-size:.875rem}.try button{min-height:38px;padding:2px}.log{font-size:.8125rem;margin-top:3px}.wide{display:none}.controls{gap:6px;padding:7px 0}.controls button{padding:8px 9px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Which starting values finish on 8?</h1>
+<p class="lead">After watching this, the reader will see that undoing a program one line at a time turns a single result into a few ranges of starting values, because values that end up side by side can be handled together.</p>
+<div class="cols">
+<section class="panel"><svg id="map" role="img" aria-label="A number line before and after each line of the program"></svg>
+<div class="key"><span><i class="r"></i>line ran</span><span><i class="s"></i>line skipped</span><span><i class="x"></i>impossible</span><span><i class="k"></i>settled range</span></div></section>
+<section class="panel"><p class="cap" id="cap" aria-live="polite"></p>
+<table><thead><tr><th>To keep track of</th><th>Now</th></tr></thead><tbody><tr><td>One value at a time</td><td id="cv"></td></tr><tr><td>As ranges</td><td id="cr"></td></tr></tbody></table>
+<div class="try" role="group" aria-label="Run the program forwards"><span>Run forwards from</span><button type="button" id="less" aria-label="Smaller starting value">−</button><b id="tv"></b><button type="button" id="more" aria-label="Larger starting value">+</button></div>
+<p class="log" id="log" aria-live="polite"></p></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const RESULT=8,LO=3,HI=20;
+// acc = sign * acc + number, if the test passes. The same shape as solution.py.
+const PROGRAM=[{sign:-1,number:22,test:'<',limit:16},{sign:1,number:-5,test:'>',limit:12},{sign:1,number:-1,test:'>',limit:11},{sign:1,number:-3,test:null,limit:0},{sign:1,number:1,test:'<',limit:8}];
+const text=i=>(i.sign>0?`acc = acc + ${i.number}`:`acc = ${i.number} - acc`)+(i.test?` if acc ${i.test} ${i.limit}`:'');
+const applies=(i,v)=>i.test==='<'?v<i.limit:i.test==='>'?v>i.limit:true;
+const run1=(i,v)=>applies(i,v)?i.sign*v+i.number:v;
+const overlap=(a,b)=>{const l=Math.max(a[0],b[0]),h=Math.min(a[1],b[1]);return l<=h?[[l,h]]:[]};
+function tidy(rs){const o=[];for(const [l,h] of [...rs].sort((a,b)=>a[0]-b[0])){const t=o[o.length-1];if(t&&l<=t[1]+1)t[1]=Math.max(h,t[1]);else o.push([l,h])}return o}
+function parts(i,after){
+  const I=Infinity,[runs,skips]=i.test==='<'?[[-I,i.limit-1],[i.limit,I]]:i.test==='>'?[[i.limit+1,I],[-I,i.limit]]:[[-I,I],null];
+  const undone=after.map(e=>i.sign*(e-i.number)).sort((a,b)=>a-b);
+  return {undone,ran:overlap(undone,runs),skipped:skips?overlap(after,skips):[]};
+}
+function startingValues(program,result){let rs=[[result,result]];for(const i of [...program].reverse())rs=tidy(rs.flatMap(a=>{const p=parts(i,a);return [...p.ran,...p.skipped]}));return rs}
+const count=rs=>rs.reduce((n,[l,h])=>n+h-l+1,0),show=([l,h])=>l===h?`${l}`:`${l}–${h}`;
+const list=rs=>rs.length<2?rs.map(show).join(''):rs.slice(0,-1).map(show).join(', ')+' and '+show(rs[rs.length-1]);
+const values=rs=>rs.flatMap(([l,h])=>Array.from({length:h-l+1},(_,k)=>l+k));
+// Build every step by running the algorithm.
+const STEPS=[];
+(function(){
+  const done=Array(PROGRAM.length+1).fill(null);done[PROGRAM.length]=[[RESULT,RESULT]];
+  STEPS.push({done:[...done],cap:`<b>Start from the answer</b>The program has to finish on ${RESULT}. Work up the page, asking what the value could have been before each line.`});
+  for(let n=PROGRAM.length-1;n>=0;n--){
+    const i=PROGRAM[n],after=done[n+1],ps=after.map(a=>parts(i,a)),ran=ps.flatMap(p=>p.ran),skipped=ps.flatMap(p=>p.skipped),undone=ps.map(p=>p.undone);
+    const back=i.sign>0?(i.number<0?`add ${-i.number}`:`subtract ${i.number}`):`take each value from ${i.number}, which turns a range round`;
+    const lost=values(undone).filter(v=>!applies(i,v)),cond=`${i.test==='<'?'below':'above'} ${i.limit}`;
+    const base={n,undone,ran,after};
+    let c=`<b>If the line ran</b>Undo it: ${back}. That gives ${list(tidy(undone))}. `;
+    if(!i.test)c=`<b>This line always runs</b>Undo it: ${back}. That gives ${list(ran)}, and there is nothing else to check.`;
+    else if(!lost.length)c+=`The line only runs ${cond}, and ${count(undone)===1?'this is':'they all are'}.`;
+    else c+=`The line only runs ${cond}, so ${lost.join(', ')} ${lost.length>1?'are':'is'} impossible.`;
+    if(!i.test)done[n]=tidy(ran);
+    STEPS.push({...base,stage:1,done:[...done],cap:c});
+    if(i.test){
+      const bad=values(after).filter(v=>applies(i,v));
+      STEPS.push({...base,skipped,stage:2,done:[...done],cap:`<b>If the line was skipped</b>The value didn't change, so it was already ${list(after)}. The line is only skipped when the value isn't ${cond}${bad.length?`, so it can't have been skipped at ${list(tidy(bad.map(v=>[v,v]))).replace(' and ',' or ')}.`:'. That holds here.'}`});
+      const raw=[...ran,...skipped];done[n]=tidy(raw);
+      const j=raw.length-done[n].length;
+      STEPS.push({n,stage:3,done:[...done],cap:`<b>${n?'Put the two together':'These are the starting values'}</b>${j?`${j>1?'Some ranges touch, so they join up':'Two ranges touch, so they become one'}. `:'Nothing touches, so nothing joins up. '}Before this line, the value was in ${list(done[n])}.${n?'':` That is ${count(done[n])} values in ${done[n].length} ranges. Try running some of them forwards.`}`});
+    }
+  }
+})();
+const $=id=>document.getElementById(id);
+let at=0,timer=null,tap=null;
+const C=20,X0=6,ROW=60,CH=22,cx=v=>X0+(v-LO)*C+C/2,ry=r=>16+r*ROW;
+function cell(v,r,kind){
+  const x=X0+(v-LO)*C,y=ry(r),s={ran:['var(--gobg)','var(--go)',''],skip:['var(--skipbg)','var(--skip)','3 2']}[kind];
+  if(kind==='bad')return `<rect x="${x+1.5}" y="${y+1.5}" width="${C-3}" height="${CH-3}" rx="3" fill="var(--card)" stroke="var(--no)"/><text class="n" x="${x+C/2}" y="${y+CH/2+.5}" style="fill:var(--no)">${v}</text><line x1="${x+3}" y1="${y+CH-4}" x2="${x+C-3}" y2="${y+4}" stroke="var(--no)" stroke-width="2"/>`;
+  return `<rect x="${x+1.5}" y="${y+1.5}" width="${C-3}" height="${CH-3}" rx="3" fill="${s[0]}" stroke="${s[1]}" stroke-width="1.8" stroke-dasharray="${s[2]}"/><text class="n" x="${x+C/2}" y="${y+CH/2+.5}">${v}</text>`;
+}
+function draw(){
+  const s=STEPS[at],N=PROGRAM.length,H=ry(N)+CH+8,W=X0*2+(HI-LO+1)*C;let o='',code='';
+  for(let r=0;r<=N;r++){
+    const y=ry(r);
+    o+=`<text class="side" x="${X0}" y="${y-8}">${r?'':'start'}</text><rect x="${X0}" y="${y}" width="${W-2*X0}" height="${CH}" rx="4" fill="none" stroke="var(--line)"/>`;
+    for(let v=LO;v<=HI;v++)o+=`<text class="n" x="${cx(v)}" y="${y+CH/2+.5}" style="fill:var(--soft);opacity:.6">${v}</text>`;
+    if(r<N){const on=s.n===r&&!tap;o+=(on?`<rect x="${X0}" y="${y+CH+7}" width="${W-2*X0}" height="${ROW-CH-14}" rx="5" fill="var(--bg)" stroke="var(--ink)"/>`:'');code+=`<text class="code" x="${X0+8}" y="${y+CH+(ROW-CH)/2+.5}" style="${on?'':'fill:var(--soft);'}stroke:var(--${on?'bg':'card'})">${text(PROGRAM[r])}</text>`}
+    if(s.done[r]&&!(s.n===r&&s.stage===1&&PROGRAM[r].test===null&&!tap))for(const [l,h] of s.done[r]){o+=`<rect x="${X0+(l-LO)*C+1}" y="${y+1}" width="${(h-l+1)*C-2}" height="${CH-2}" rx="5" fill="var(--okbg)" stroke="var(--ok)" stroke-width="2"/>`;for(let v=l;v<=h;v++)o+=`<text class="n" x="${cx(v)}" y="${y+CH/2+.5}" style="font-weight:700">${v}</text>`}
+  }
+  if(!tap&&(s.stage===1||s.stage===2)){
+    const i=PROGRAM[s.n],y1=ry(s.n)+CH,y2=ry(s.n+1),lines=[];
+    const link=(a,b,k)=>lines.push(`<line x1="${cx(a)}" y1="${y1+1}" x2="${cx(b)}" y2="${y2-1}" stroke="var(--${k})" stroke-width="1.6" ${k==='skip'?'stroke-dasharray="4 3"':''}/>`);
+    for(const e of values(s.after)){
+      const u=i.sign*(e-i.number),okR=applies(i,u);
+      if(s.stage===1){o+=cell(u,s.n,okR?'ran':'bad');link(u,e,okR?'go':'no')}
+      else{if(okR)o+=cell(u,s.n,'ran')}
+    }
+    if(s.stage===2)for(const e of values(s.after)){const okS=!applies(i,e);const taken=values(s.ran).includes(e);if(okS)o+=cell(e,s.n,'skip');else if(!taken)o+=cell(e,s.n,'bad');link(e,e,okS?'skip':'no')}
+    o+=lines.join('');
+  }
+  if(tap){let v=tap,p=[v];for(const i of PROGRAM){v=run1(i,v);p.push(v)}
+    o+=`<polyline points="${p.map((v,r)=>`${cx(v)},${ry(r)+CH/2}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+p.map((v,r)=>`<circle cx="${cx(v)}" cy="${ry(r)+CH/2}" r="10" fill="var(--ink)"/><text class="n" x="${cx(v)}" y="${ry(r)+CH/2+.5}" style="fill:var(--card);font-weight:700">${v}</text>`).join('');
+    $('log').innerHTML=`${p.join(' → ')}. ${v===RESULT?`<b>It finishes on ${RESULT}.</b>`:`Finishes on ${v}, not ${RESULT}.`}`}
+  else $('log').textContent='Tap a number in the top row, or use the buttons.';
+  o+=code;
+  for(let v=LO;v<=HI;v++)o+=`<rect class="start" data-v="${v}" x="${X0+(v-LO)*C}" y="0" width="${C}" height="${ry(0)+CH+4}" fill="transparent"/>`;
+  $('map').setAttribute('viewBox',`0 0 ${W} ${H}`);$('map').innerHTML=o;
+  $('cap').innerHTML=s.cap;$('tv').textContent=tap||'–';
+  const now=s.done.find(Boolean);$('cv').textContent=`${count(now)} ${count(now)===1?'value':'values'}`;$('cr').textContent=`${now.length} ${now.length===1?'range':'ranges'} (${now.map(show).join(', ')})`;
+  $('pos').textContent=`${at+1} of ${STEPS.length}`;$('back').disabled=!at;$('next').disabled=at===STEPS.length-1;
+  $('less').disabled=tap===LO;$('more').disabled=tap===HI;
+  if(at===STEPS.length-1)stop();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+const go=n=>{tap=null;at=Math.max(0,Math.min(STEPS.length-1,n));draw()};
+const from=v=>{stop();tap=v;draw()};
+$('map').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v)from(+v)};
+$('less').onclick=()=>from(tap?Math.max(LO,tap-1):11);$('more').onclick=()=>from(tap?Math.min(HI,tap+1):11);
+$('play').onclick=()=>{if(timer)return stop();go(at===STEPS.length-1?0:at);$('play').textContent='Pause';timer=setInterval(()=>go(at+1),3200)};
+$('next').onclick=()=>{stop();go(at+1)};$('back').onclick=()=>{stop();go(at-1)};$('reset').onclick=()=>{stop();go(0)};
+draw();
+</script>
+</body>
+</html>
