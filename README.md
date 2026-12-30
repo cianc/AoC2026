@@ -19,7 +19,7 @@ This is purely for self-education. I only submit answers to unlock part 2 of eac
 | `solution.py` | The solution to both parts |
 | `test_solution.py` | Tests, using invented examples |
 | `README.md` | An explainer covering the problem, the concept, the solution, complexity, alternatives, trade-offs and pitfalls |
-| `viz.html` | An interactive, step-by-step visualisation. Open it from the links under Progress, because GitHub shows the file itself as code |
+| `viz.html` | An interactive, step-by-step visualisation. Open it from the links under Progress, because GitHub shows the file itself as code. Day 12's is a longer lesson, with quizzes |
 | `viz.svg` | A still image from the visualisation |
 
 Each explainer ends with an experiment log of what the model got right, what it got wrong and what fixed it.
@@ -40,6 +40,8 @@ Each explainer ends with an experiment log of what the model got right, what it 
 | 10 | State-space search with A\* | Done | Done | [Read](day10/README.md) | [Open](https://cianc.github.io/AoC2026/day10/viz.html) |
 | 11 | Working backwards with ranges | Done | Done | [Read](day11/README.md) | [Open](https://cianc.github.io/AoC2026/day11/viz.html) |
 | 12 | Dynamic programming with Dijkstra's algorithm | Done | No puzzle | [Read](day12/README.md) | [Open](https://cianc.github.io/AoC2026/day12/viz.html) |
+
+**One day, two visualisations.** Day 12's was built twice with Claude Opus 5.6. The [first version](https://github.com/cianc/AoC2026/blob/12851fc/day12/viz.html) was made at medium effort. The [current one](https://cianc.github.io/AoC2026/day12/viz.html) was made at max effort, after a request for more animation, smaller steps and a quiz in each section. The [experiment log](day12/README.md#rebuilding-the-visualisation) compares them.
 
 ## Running a day
 

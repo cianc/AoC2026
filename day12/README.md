@@ -1,8 +1,10 @@
 # Day 12: Unfathomable Workshop
 
-[Puzzle](https://adventofcode.com/2026/day/12) · [Solution](solution.py) · [Tests](test_solution.py) · [Visualisation](https://cianc.github.io/AoC2026/day12/viz.html)
+[Puzzle](https://adventofcode.com/2026/day/12) · [Solution](solution.py) · [Tests](test_solution.py) · [Interactive lesson](https://cianc.github.io/AoC2026/day12/viz.html)
 
 **Spoilers below.**
+
+**New to these ideas?** Start with the [interactive lesson](https://cianc.github.io/AoC2026/day12/viz.html). It covers the same ground in five short sections of small, animated steps, with a quiz at the end of each. The sections below link to the matching parts.
 
 ## The problem
 
@@ -27,11 +29,15 @@ Route planners use that last idea too: they work out in advance what it costs to
 
 ### Describe a room by its doors
 
+*[Section 2 of the lesson](https://cianc.github.io/AoC2026/day12/viz.html#2)*
+
 A room has four doors: left, right, ceiling and floor. For anyone passing through, it comes down to six numbers, one for each pair of doors. A pair with no way between them is left out.
 
 Inside a floor plan every step costs 1, so breadth-first search finds these. That makes **level 0**, with a table of numbers for every type of room.
 
 ### Build each level from the one below
+
+*[Section 3](https://cianc.github.io/AoC2026/day12/viz.html#3) for the search, and [section 5](https://cianc.github.io/AoC2026/day12/viz.html#5) for the levels*
 
 A block of rooms can be measured the same way. Lay out a room's grid of names, and treat each name as a tile with doors. There are two kinds of hop:
 
@@ -77,6 +83,8 @@ The best route has changed, so each level needs a search of its own.
 When a door is the cheapest on the waiting list, any other way to it would have to go through a door that costs at least as much already. Hops never have negative costs, so nothing can beat it.
 
 ### The property it relies on
+
+*[Section 4 of the lesson](https://cianc.github.io/AoC2026/day12/viz.html#4)*
 
 A block of 19×19 rooms has 19 doors in each side, not one. Six numbers are only enough if every way through uses the middle ones. Otherwise a route could come out of one block by a door that doesn't match the next block's way in.
 
@@ -129,7 +137,7 @@ The numbers here are for the five small rooms, which are in the tests.
 
 ## Experiment log
 
-**Model:** Claude Opus 5.6. No other solutions were looked up.
+**Model:** Claude Opus 5.6, at medium effort. The visualisation was later rebuilt at max effort (see below). No other solutions were looked up.
 
 **How it went**
 - Asked about a corridor of just two types of room, the owner saw that each only needs measuring once.
@@ -145,3 +153,28 @@ The numbers here are for the five small rooms, which are in the tests.
 **What the model got wrong:** one of its own tests expected the wrong number, because it had missed a shorter way round. The first draft of the visualisation also said the wrong route was shorter at level 1.
 
 **How the answer was checked:** the site accepted it. Building and searching the whole map also gives the same step counts, for the puzzle's example with up to four expansions and for the real input with up to one. Random floor plans are compared the same way in the tests.
+
+### Rebuilding the visualisation
+
+The [first version](https://github.com/cianc/AoC2026/blob/12851fc/day12/viz.html) was made at medium effort. It was a single run of 28 steps. The owner then switched the same model to max effort, and asked for more animation and more detail, in simple steps, with a quiz at the end of each section and anything else that would help.
+
+It isn't a fair test of effort alone, because the request was more detailed too.
+
+| | First version | Rebuilt version |
+| --- | --- | --- |
+| Shape | One run of steps | Five sections |
+| Steps | 28 | 50 |
+| Quiz questions | None | 16, each with a picture and a reason for every answer |
+| Things to do | Tap a tile to look inside it | The same, plus picking the next door in the search and drawing your own room |
+
+**What the model added beyond the request**
+- Aims taken from the conversation above. The pair of doors that was missed, the doors that don't meet and the level that is easy to miscount each have their own step and question.
+- "Walkers" who all move at the same speed, to show why the cheapest door on the list is final.
+- The matching lines of code, marked at each step.
+
+**What it got wrong along the way**
+- The first draft never said why it is safe to forget what is inside a block. The model noticed when it read the lesson through, and added a step.
+- On a phone, quiz answers were explained below the bottom of the screen.
+- Zooming out to the full map ended on a blank grey square. Now the names of the blocks fade in, and it ends on T's grid.
+
+**How it was checked:** its results match `solution.py` on the five rooms at every level, and on 400 random floor plans and 400 random grids. Every step was opened in Chrome at desktop and phone sizes. It hasn't been tried in Safari or Firefox, or on a real phone.
