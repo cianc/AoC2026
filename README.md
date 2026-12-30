@@ -2,7 +2,7 @@
 
 I'm using [Advent of Code 2026](https://adventofcode.com/2026) primarily as a handy set of exercises to experiment with some LLM workflows and visualisations/explainers, and secondarily as a fun set of puzzles.
 
-> **Status:** draft. Days 1 to 11 are done.
+> **Status:** draft. All 12 days are done.
 
 ## Goals
 
@@ -39,7 +39,7 @@ Each explainer ends with an experiment log of what the model got right, what it 
 | 9 | Constraint propagation and union-find | Done | Done | [Read](day09/README.md) | [Open](https://cianc.github.io/AoC2026/day09/viz.html) |
 | 10 | State-space search with A\* | Done | Done | [Read](day10/README.md) | [Open](https://cianc.github.io/AoC2026/day10/viz.html) |
 | 11 | Working backwards with ranges | Done | Done | [Read](day11/README.md) | [Open](https://cianc.github.io/AoC2026/day11/viz.html) |
-| 12 | | | | | |
+| 12 | Dynamic programming with Dijkstra's algorithm | Done | No puzzle | [Read](day12/README.md) | [Open](https://cianc.github.io/AoC2026/day12/viz.html) |
 
 ## Running a day
 

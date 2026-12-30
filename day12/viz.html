@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12: a block is just a bigger room</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a2230;--soft:#566074;--line:#d5dae3;--wall:#98a1b2;--go:#1f5fbf;--gobg:#cfe0fb;--wait:#a34a00;--waitbg:#ffe2c4;--ok:#17703f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#eaeef5;--soft:#a5afc0;--line:#3a4557;--wall:#4b566a;--go:#8bb8ff;--gobg:#24406e;--wait:#ffb066;--waitbg:#5c3a17;--ok:#6fd49b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:940px;margin:0 auto;padding:18px 16px 0}@media (max-width:680px){main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}.controls{margin-top:auto}}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 6px}
+.lead{margin:0 0 12px;color:var(--soft);max-width:78ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:40px;margin-bottom:6px;font-size:.875rem;color:var(--soft)}
+.bar button{white-space:nowrap;min-height:36px;padding:4px 10px}
+#map{display:block;width:100%;max-height:440px}
+#map text{text-anchor:middle;dominant-baseline:central;fill:var(--ink);font-variant-numeric:tabular-nums}
+#map .tap{cursor:pointer}
+.cap{margin:0 0 10px;min-height:7.4em}
+.cap b{display:block}
+h2{font-size:.875rem;color:var(--soft);font-weight:600;margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums;margin-bottom:10px}
+th{font-weight:600;color:var(--soft);font-size:.8125rem}th,td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}
+.r{text-align:right}tr.now td{font-weight:700;background:var(--gobg)}
+.wait{margin:0 0 10px;font-size:.9375rem;min-height:3em}
+.wait span{display:inline-block;border:1.5px dashed var(--wait);background:var(--waitbg);border-radius:6px;padding:0 6px;margin:2px 4px 2px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+.controls{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:12px 0 14px}
+button.main{background:var(--go);border-color:var(--go);color:var(--card)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.tap:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#pos{color:var(--soft);font-size:.875rem;margin-left:auto}
+#back,#next{text-transform:capitalize}
+@media (max-width:680px){main{padding:10px 10px 0}h1{font-size:1.1rem;margin-bottom:3px}.lead{font-size:.8125rem;margin-bottom:6px}.cols{grid-template-columns:minmax(0,1fr);gap:6px}.panel{padding:8px 10px}.bar{min-height:34px;font-size:.8125rem;margin-bottom:2px}.bar button{min-height:32px;padding:2px 9px}#map{max-height:270px}.cap{font-size:.875rem;min-height:6em;margin-bottom:4px}table{font-size:.75rem;margin-bottom:4px}th,td{padding:1px 4px;font-size:.75rem}h2{font-size:.75rem;margin:0}.wait{font-size:.8125rem;margin-bottom:4px}.wide{display:none}.controls{gap:6px;padding:7px 0}.controls button{padding:8px 9px}}
+</style>
+</head>
+<body>
+<main>
+<h1>A block is just a bigger room</h1>
+<p class="lead">After watching this, the reader will see that a block of any size looks like a single room from the outside, so the map can grow enormously while the work for each level stays the same.</p>
+<div class="cols">
+<section class="panel"><div class="bar"><span id="where"></span><button type="button" id="out" hidden>Zoom out</button></div><svg id="map" role="group" aria-label="Rooms"></svg></section>
+<section class="panel"><p class="cap" id="cap" aria-live="polite"></p><div id="side"></div></section>
+</div>
+<div class="controls">
+<button id="play" class="main">Play</button>
+<button id="back" aria-label="Step back"><span class="wide">Step </span>back</button>
+<button id="next" aria-label="Step forward"><span class="wide">Step </span>forward</button>
+<button id="reset">Reset</button>
+<span id="pos"></span>
+</div>
+</main>
+<script>
+const ROOMS={
+T:{names:['ATB','TDT','CTD'],plan:['##.##','#...#','..#..','#..##','##.##']},
+A:{names:['CAD','DAA','AAD'],plan:['##.##','#####','.##..','#...#','##.##']},
+B:{names:['ABD','DTB','CAD'],plan:['##.##','#####','...#.','#...#','##.##']},
+C:{names:['ATB','CCT','CDD'],plan:['##.##','#...#','.##..','#.###','##.##']},
+D:{names:['ATB','DAD','CBC'],plan:['##.##','##..#','...#.','#####','##.##']}};
+const SIDES={left:[0,-1],right:[0,1],ceiling:[-1,0],floor:[1,0]},OPP={left:'right',right:'left',ceiling:'floor',floor:'ceiling'},S=Object.keys(SIDES);
+const PAIRS=[['left','right'],['left','ceiling'],['left','floor'],['right','ceiling'],['right','floor'],['ceiling','floor']];
+const mid=(s,n)=>({left:[n>>1,0],right:[n>>1,n-1],ceiling:[0,n>>1],floor:[n-1,n>>1]})[s];
+const fmt=n=>n.toLocaleString('en-GB');
+// cross_plan() in solution.py: breadth-first search inside one floor plan.
+function flood(plan,side){const n=plan.length,s=mid(side,n),k=p=>p+'',d=new Map([[k(s),0]]),from=new Map(),q=[s];for(const p of q)for(const v of Object.values(SIDES)){const t=[p[0]+v[0],p[1]+v[1]];if(plan[t[0]]&&plan[t[0]][t[1]]==='.'&&!d.has(k(t))){d.set(k(t),d.get(k(p))+1);from.set(k(t),p);q.push(t)}}return {d,from}}
+function crossPlan(plan){const n=plan.length,o={};for(const s of S){const {d}=flood(plan,s);o[s]={};for(const t of S)if(t!==s&&d.has(mid(t,n)+''))o[s][t]=d.get(mid(t,n)+'')}return o}
+const cmp=(a,b)=>{for(let i=0;i<4;i++)if(a[i]!==b[i])return a[i]<b[i]?-1:1;return 0};
+let taken=0;
+// fewest_steps() in solution.py: Dijkstra's algorithm. ban leaves out a row, to price the other way round.
+function fewest(start,names,table,ban,log){
+  const fin=new Map(),from=new Map(),n=names.length;let w=[[0,...start,null]];
+  while(w.length){
+    w.sort(cmp);const [d,r,c,s,p]=w.shift(),k=`${r},${c},${s}`;if(fin.has(k))continue;
+    fin.set(k,d);from.set(k,p);taken++;
+    const add=(r2,c2,s2,x)=>{if(r2!==ban&&!fin.has(`${r2},${c2},${s2}`))w.push([d+x,r2,c2,s2,k])};
+    for(const [t,x] of Object.entries(table[names[r][c]][s]))add(r,c,t,x);
+    const [a,b]=SIDES[s];if(r+a>=0&&r+a<n&&c+b>=0&&c+b<n)add(r+a,c+b,OPP[s],1);
+    if(log){const best=new Map();for(const x of w){const q=`${x[1]},${x[2]},${x[3]}`;if(!fin.has(q)&&(!best.has(q)||x[0]<best.get(q)))best.set(q,x[0])}log.push({k,fin:new Map(fin),wait:[...best].sort((x,y)=>x[1]-y[1]||(x[0]<y[0]?-1:1))})}
+  }
+  return {fin,from};
+}
+function crossNames(names,table){const n=names.length,o={};for(const s of S){const {fin}=fewest([...mid(s,n),s],names,table);o[s]={};for(const t of S){const k=[...mid(t,n),t]+'';if(t!==s&&fin.has(k))o[s][t]=fin.get(k)}}return o}
+const TABLES=[Object.fromEntries(Object.entries(ROOMS).map(([k,r])=>[k,crossPlan(r.plan)]))],WORK=[0];
+for(let l=1;l<=9;l++){taken=0;TABLES.push(Object.fromEntries(Object.entries(ROOMS).map(([k,r])=>[k,crossNames(r.names,TABLES[l-1])])));WORK.push(taken)}
+function route(name,level,a,b,ban){const names=ROOMS[name].names,{fin,from}=fewest([...mid(a,3),a],names,TABLES[level-1],ban);let k=[...mid(b,3),b]+'';const steps=fin.get(k),path=[];while(k){path.unshift(k);k=from.get(k)}return {steps,path}}
+const LOG=[];fewest([1,0,'left'],ROOMS.T.names,TABLES[0],undefined,LOG);
+const short=k=>{const [r,c,q]=k.split(',');return `${ROOMS.T.names[r][c]}${+r+1}${+c+1} ${q}`},and=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+const END='1,2,right';
+const STEPS=[{kind:'plans',cap:'<b>Five invented rooms</b>Each has a floor plan, and a 3×3 grid naming the rooms it holds in its other mode. We want the fewest steps from left to right through T, after filling it with rooms, and those with rooms, and so on.'},
+{kind:'flood',cap:`<b>Level 0: measure the floor plans</b>Start at one door and count the steps to every space. From T's left door it takes ${TABLES[0].T.left.right} steps to reach the right, ${TABLES[0].T.left.ceiling} to the ceiling and ${TABLES[0].T.left.floor} to the floor.`},
+{kind:'tiles',level:0,cap:'<b>Now forget the floor plans</b>Do that from every door of every room. All that matters from here on is which doors join up, and how many steps it takes. A, B, C and D each join just two of their doors.'}];
+// One step for each distance, so doors that tie are taken together.
+for(let i=0,first=0;i<LOG.length;i++){
+  const x=LOG[i],d=x.fin.get(x.k),y=LOG[i+1];if(y&&y.fin.get(y.k)===d)continue;
+  const ks=LOG.slice(first,i+1).map(q=>q.k);first=i+1;
+  if(ks.includes(END)){STEPS.push({kind:'dij',i,ks,cap:`<b>Take the cheapest: ${d} steps</b>That includes ${short(END)}, the way out. Nothing left on the list costs less, so ${d} is the fewest possible.`});break}
+  STEPS.push({kind:'dij',i,ks,cap:d===0?"<b>Level 1: T's grid, filled with rooms</b>Start at the left door. The doors one hop away go on a waiting list, with the steps it takes to reach them. T21 means the T in row 2, column 1.":`<b>Take the cheapest: ${d} steps</b>That is ${and(ks.map(short))}. Everything else on the list costs more, so ${d} is final. Then look one hop further.`});
+}
+STEPS.push({kind:'tiles',level:1,cap:'<b>Each grid shrinks to a tile</b>The same search fills in the table for every room, from every side. A 3×3 block has the same doors joined up as the single room did. Only the numbers have changed.'});
+for(let l=2;l<=9;l++){const a=route('T',l,'left','right',2).steps,b=route('T',l,'left','right',0).steps;STEPS.push({kind:'level',level:l,cap:l===2?`<b>Level 2: the same grid again</b>Now each tile stands for a whole 3×3 block. At level 1 the way over the top was shorter. Now the bottom takes ${fmt(b)} steps and the top ${fmt(a)}, so the best route has changed.`:l===9?`<b>Level 9: eight expansions</b>The full map is ${fmt(5*3**9)} squares wide, and the answer is ${fmt(Math.min(a,b))} steps. This level took no more work than level 1 did. Tap a tile on the route to look inside it, all the way down to a floor plan.`:`<b>Level ${l}</b>Use level ${l-1} for the tiles, and search the grid again: ${fmt(a)} steps over the top, ${fmt(b)} round the bottom. The work is the same as last time. You can tap a tile on the route to look inside it.`})}
+const $=id=>document.getElementById(id);let at=0,timer=null,zoom=[];
+const Z=104,G=12,O=26,tx=c=>O+c*(Z+G),dp=(r,c,s)=>{const x=tx(c),y=tx(r),m=Z/2,e=13;return {left:[x+e,y+m],right:[x+Z-e,y+m],ceiling:[x+m,y+e],floor:[x+m,y+Z-e]}[s]};
+const pt=k=>{const [r,c,s]=k.split(',');return dp(+r,+c,s)};
+function bend(a,b,x,y,m){const e={left:[x+13,y+m],right:[x+2*m-13,y+m],ceiling:[x+m,y+13],floor:[x+m,y+2*m-13]};return `M${e[a]} Q${x+m},${y+m} ${e[b]}`}
+function grid(names,level,opt={}){
+  const T=TABLES[level];let o='';
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){const n=names[r][c],x=tx(c),y=tx(r);o+=`<rect x="${x}" y="${y}" width="${Z}" height="${Z}" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`;for(const [a,b] of PAIRS)if(T[n][a][b]!==undefined)o+=`<path d="${bend(a,b,x,y,Z/2)}" fill="none" stroke="var(--wall)" stroke-width="2.5"/>`;o+=`<text x="${x+15}" y="${y+16}" font-size="17" font-weight="700">${n}</text>`}
+  o+=`<path d="M4,${tx(1)+Z/2} h18 m-7,-6 l7,6 l-7,6" fill="none" stroke="var(--soft)" stroke-width="2"/>`;
+  return o;
+}
+function pathLine(p){let d='';p.forEach((k,i)=>{const [r,c,s]=k.split(','),q=pt(k);if(!i){d=`M${q}`;return}const [r0,c0]=p[i-1].split(',');d+=r0===r&&c0===c?` Q${tx(+c)+Z/2},${tx(+r)+Z/2} ${q}`:` L${q}`});return d}
+function planSvg(plan,x,y,u,nums,path){let o='';plan.forEach((l,r)=>[...l].forEach((ch,c)=>{const on=path&&path.has(r+','+c);o+=`<rect x="${x+c*u}" y="${y+r*u}" width="${u}" height="${u}" fill="${ch==='#'?'var(--wall)':on?'var(--gobg)':'var(--card)'}" stroke="var(--line)" stroke-width=".7"/>`;if(nums&&nums.has(r+','+c)&&(!path||on))o+=`<text x="${x+c*u+u/2}" y="${y+r*u+u/2+1}" font-size="${u*.42}">${nums.get(r+','+c)}</text>`}));return o}
+const crossText=(n,l)=>PAIRS.filter(([a,b])=>TABLES[l][n][a][b]!==undefined).map(([a,b])=>`${a}–${b} ${fmt(TABLES[l][n][a][b])}`).join(', ');
+const crossTable=l=>`<h2>Steps between doors, level ${l}</h2><table><tbody>${Object.keys(ROOMS).map(n=>`<tr><td><b>${n}</b></td><td>${crossText(n,l)}</td></tr>`).join('')}</tbody></table>`;
+const growth=l=>`<h2>The map grows. The work doesn't.</h2><table><thead><tr><th>Level</th><th class="r">Fewest steps</th><th class="r">Squares in the map</th><th class="r">Doors looked at</th></tr></thead><tbody>${Array.from({length:9},(_,i)=>i+1).map(i=>`<tr class="${i===l?'now':''}"><td>${i}</td>${i<=l?`<td class="r">${fmt(TABLES[i].T.left.right)}</td><td class="r">${fmt((5*3**i)**2)}</td><td class="r">${WORK[i]}</td>`:'<td class="r">·</td><td class="r">·</td><td class="r">·</td>'}</tr>`).join('')}</tbody></table>`;
+function draw(){
+  const s=STEPS[at],W=2*O+3*Z+2*G;let o='',side='',where='',cap=s.cap;
+  if(zoom.length){
+    const z=zoom[zoom.length-1];where=z.level?`Level ${z.level}: inside ${z.name}`:`Level 0: room ${z.name}`;
+    const total=TABLES[z.level][z.name][z.a][z.b];
+    if(z.level===0){const plan=ROOMS[z.name].plan,{d,from}=flood(plan,z.a);let p=mid(z.b,5);const on=new Set();while(p){on.add(p+'');p=from.get(p+'')}o=planSvg(plan,W/2-160,W/2-160,64,d,on);cap=`<b>A floor plan at last</b>This is room ${z.name} itself, from the ${z.a} to the ${z.b} in ${total} steps. There is nothing further inside.`}
+    else{const {path}=route(z.name,z.level,z.a,z.b);o=grid(ROOMS[z.name].names,z.level-1)+routeSvg(path,z.level-1);cap=`<b>Inside this ${z.name}</b>From the ${z.a} to the ${z.b} takes ${fmt(total)} steps. It is a 3×3 grid as well, and each of its tiles is a level ${z.level-1} block. Tap one on the route to go deeper.`}
+    side=crossTable(Math.max(0,z.level-1));
+  }else if(s.kind==='plans'||s.kind==='tiles'||s.kind==='flood'){
+    const ks=Object.keys(ROOMS);where=s.kind==='plans'?'Floor plans and grids of names':s.kind==='flood'?"Room T's floor plan":`Level ${s.level} tiles`;
+    if(s.kind==='flood')o=planSvg(ROOMS.T.plan,W/2-160,W/2-160,64,flood(ROOMS.T.plan,'left').d);
+    else ks.forEach((n,i)=>{const x=i<3?16+i*126:79+(i-3)*126,y=i<3?26:214;o+=`<text x="${x+50}" y="${y-11}" font-size="17" font-weight="700">${n}</text>`;
+      if(s.kind==='plans'){o+=planSvg(ROOMS[n].plan,x,y,20);ROOMS[n].names.forEach((l,r)=>{o+=`<text x="${x+50}" y="${y+114+r*17}" font-size="15" letter-spacing="5" style="font-family:ui-monospace,monospace">${l}</text>`})}
+      else{o+=`<rect x="${x}" y="${y}" width="104" height="104" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>`;const ps=PAIRS.filter(([a,b])=>TABLES[s.level][n][a][b]!==undefined);for(const [a,b] of ps)o+=`<path d="${bend(a,b,x,y,52)}" fill="none" stroke="var(--go)" stroke-width="3"/>`;for(const q of new Set(ps.flat())){const e={left:[x+13,y+52],right:[x+91,y+52],ceiling:[x+52,y+13],floor:[x+52,y+91]}[q];o+=`<circle cx="${e[0]}" cy="${e[1]}" r="5" fill="var(--go)"/>`}if(ps.length===1){const [a,b]=ps[0];o+=`<text x="${x+(ps[0].includes('left')?72:32)}" y="${y+(ps[0].includes('ceiling')?72:34)}" font-size="16" font-weight="700">${TABLES[s.level][n][a][b]}</text>`}}});
+    side=s.kind==='plans'?'':crossTable(s.level||0);
+  }else if(s.kind==='dij'){
+    where="T's grid, with single rooms as tiles";const x=LOG[s.i];o=grid(ROOMS.T.names,0);
+    if(s.ks.includes(END))o+=routeSvg(route('T',1,'left','right').path,0,true);
+    for(const [k,v] of x.wait){const p=pt(k);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="var(--waitbg)" stroke="var(--wait)" stroke-width="1.8" stroke-dasharray="4 2.5"/><text x="${p[0]}" y="${p[1]+.5}" font-size="14.5">${v}</text>`}
+    for(const [k,v] of x.fin){const p=pt(k),now=s.ks.includes(k);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${now?14:13}" fill="${now?'var(--ink)':'var(--gobg)'}" stroke="var(--go)" stroke-width="2"/><text x="${p[0]}" y="${p[1]+.5}" font-size="14.5" ${now?'font-weight="700" style="fill:var(--card)"':''}>${v}</text>`}
+    side=`<h2>Waiting list, cheapest first</h2><p class="wait">${x.wait.map(([k,v])=>{const [r,c,q]=k.split(',');return `<span><b>${v}</b> ${ROOMS.T.names[r][c]}${+r+1}${+c+1} ${q}</span>`}).join('')||'Empty'}</p>`+crossTable(0);
+  }else{
+    where=`Level ${s.level}: each tile is a level ${s.level-1} block`;const best=route('T',s.level,'left','right'),top=route('T',s.level,'left','right',2),bot=route('T',s.level,'left','right',0),other=top.steps===best.steps?bot:top;
+    o=grid(ROOMS.T.names,s.level-1)+`<path d="${pathLine(other.path)}" fill="none" stroke="var(--wait)" stroke-width="3" stroke-dasharray="6 5"/>`+routeSvg(best.path,s.level-1);side=growth(s.level);
+  }
+  function routeSvg(path,level,noTap){let q=`<path d="${pathLine(path)}" fill="none" stroke="var(--go)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;const nm=zoom.length?ROOMS[zoom[zoom.length-1].name].names:ROOMS.T.names;
+    for(let i=0;i<path.length-1;i++){const [r,c,a]=path[i].split(','),[r2,c2,b]=path[i+1].split(',');if(r!==r2||c!==c2)continue;const n=nm[r][c],x=tx(+c),y=tx(+r),v=TABLES[level][n][a][b];
+      if(!noTap){const lo=[a,b].includes('ceiling'),le=[a,b].includes('left');q+=`<text x="${x+(le?68:38)}" y="${y+(lo?84:(le?24:36))}" font-size="15" font-weight="700" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${fmt(v)}</text><rect class="tap" tabindex="0" role="button" aria-label="Look inside ${n}, row ${+r+1}, column ${+c+1}" data-z="${n},${a},${b}" x="${x}" y="${y}" width="${Z}" height="${Z}" rx="10" fill="transparent"/>`}}return q}
+  $('map').setAttribute('viewBox',`0 0 ${W} ${W}`);$('map').innerHTML=o;$('where').textContent=where;$('out').hidden=!zoom.length;$('cap').innerHTML=cap;$('side').innerHTML=side;
+  $('pos').textContent=`${at+1} of ${STEPS.length}`;$('back').disabled=!at;$('next').disabled=at===STEPS.length-1;if(at===STEPS.length-1)stop();
+}
+function open(e){const z=e.target.dataset&&e.target.dataset.z;if(!z)return;stop();const [name,a,b]=z.split(','),level=(zoom.length?zoom[zoom.length-1].level:STEPS[at].level)-1;zoom.push({name,a,b,level});draw()}
+$('map').onclick=open;$('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e)}};
+$('out').onclick=()=>{zoom.pop();draw()};
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+const go=n=>{zoom=[];at=Math.max(0,Math.min(STEPS.length-1,n));draw()};
+$('play').onclick=()=>{if(timer)return stop();go(at===STEPS.length-1?0:at);$('play').textContent='Pause';timer=setInterval(()=>go(at+1),2600)};
+$('next').onclick=()=>{stop();go(at+1)};$('back').onclick=()=>{stop();go(at-1)};$('reset').onclick=()=>{stop();go(0)};
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="t d"><title id="t">Floor plans become tiles, and blocks of tiles become tiles again</title><desc id="d">Left: the floor plan of room T, with the steps from its left door: 6 to the right, 4 to the ceiling, 4 to the floor. Middle: level 1, a 3 by 3 grid of rooms, crossed over the top in 26 steps. Right: level 2, the same grid where each tile is a level 1 block, crossed round the bottom in 94 steps.</desc><rect width="800" height="330" rx="14" fill="#f7f8fa"/>
+<rect x="22" y="82" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="58" y="82" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="94" y="82" width="36" height="36" fill="#cfe0fb" stroke="#d5dae3"/>
+<text x="112" y="105" font-size="14.5" fill="#1a2230" text-anchor="middle" font-weight="700">4</text>
+<rect x="130" y="82" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="166" y="82" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="22" y="118" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="58" y="118" width="36" height="36" fill="#fff" stroke="#d5dae3"/>
+<text x="76" y="141" font-size="14.5" fill="#1a2230" text-anchor="middle">2</text>
+<rect x="94" y="118" width="36" height="36" fill="#fff" stroke="#d5dae3"/>
+<text x="112" y="141" font-size="14.5" fill="#1a2230" text-anchor="middle">3</text>
+<rect x="130" y="118" width="36" height="36" fill="#fff" stroke="#d5dae3"/>
+<text x="148" y="141" font-size="14.5" fill="#1a2230" text-anchor="middle">4</text>
+<rect x="166" y="118" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="22" y="154" width="36" height="36" fill="#cfe0fb" stroke="#d5dae3"/>
+<text x="40" y="177" font-size="14.5" fill="#1a2230" text-anchor="middle" font-weight="700">0</text>
+<rect x="58" y="154" width="36" height="36" fill="#fff" stroke="#d5dae3"/>
+<text x="76" y="177" font-size="14.5" fill="#1a2230" text-anchor="middle">1</text>
+<rect x="94" y="154" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="130" y="154" width="36" height="36" fill="#fff" stroke="#d5dae3"/>
+<text x="148" y="177" font-size="14.5" fill="#1a2230" text-anchor="middle">5</text>
+<rect x="166" y="154" width="36" height="36" fill="#cfe0fb" stroke="#d5dae3"/>
+<text x="184" y="177" font-size="14.5" fill="#1a2230" text-anchor="middle" font-weight="700">6</text>
+<rect x="22" y="190" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="58" y="190" width="36" height="36" fill="#fff" stroke="#d5dae3"/>
+<text x="76" y="213" font-size="14.5" fill="#1a2230" text-anchor="middle">2</text>
+<rect x="94" y="190" width="36" height="36" fill="#fff" stroke="#d5dae3"/>
+<text x="112" y="213" font-size="14.5" fill="#1a2230" text-anchor="middle">3</text>
+<rect x="130" y="190" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="166" y="190" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="22" y="226" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="58" y="226" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="94" y="226" width="36" height="36" fill="#cfe0fb" stroke="#d5dae3"/>
+<text x="112" y="249" font-size="14.5" fill="#1a2230" text-anchor="middle" font-weight="700">4</text>
+<rect x="130" y="226" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<rect x="166" y="226" width="36" height="36" fill="#98a1b2" stroke="#d5dae3"/>
+<text x="112" y="36" font-size="16" fill="#1a2230" text-anchor="middle" font-weight="700">Level 0</text>
+<text x="112" y="58" font-size="13.5" fill="#566074" text-anchor="middle">T’s floor plan</text>
+<text x="112" y="298" font-size="14.5" fill="#1a2230" text-anchor="middle" font-weight="700">left to right: 6 steps</text>
+<rect x="282" y="73" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M337,104.0 Q313.0,104.0 313.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="292" y="89" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">A</text>
+<rect x="350" y="73" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M357,104.0 Q381.0,104.0 405,104.0" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M357,104.0 Q381.0,104.0 381.0,80" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M357,104.0 Q381.0,104.0 381.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M405,104.0 Q381.0,104.0 381.0,80" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M405,104.0 Q381.0,104.0 381.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M381.0,80 Q381.0,104.0 381.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="360" y="89" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">T</text>
+<rect x="418" y="73" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M425,104.0 Q449.0,104.0 449.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="428" y="89" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">B</text>
+<rect x="282" y="141" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M289,172.0 Q313.0,172.0 337,172.0" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M289,172.0 Q313.0,172.0 313.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M289,172.0 Q313.0,172.0 313.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M337,172.0 Q313.0,172.0 313.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M337,172.0 Q313.0,172.0 313.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M313.0,148 Q313.0,172.0 313.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="292" y="157" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">T</text>
+<rect x="350" y="141" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M357,172.0 Q381.0,172.0 381.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="360" y="157" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">D</text>
+<rect x="418" y="141" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M425,172.0 Q449.0,172.0 473,172.0" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M425,172.0 Q449.0,172.0 449.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M425,172.0 Q449.0,172.0 449.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M473,172.0 Q449.0,172.0 449.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M473,172.0 Q449.0,172.0 449.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M449.0,148 Q449.0,172.0 449.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="428" y="157" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">T</text>
+<rect x="282" y="209" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M337,240.0 Q313.0,240.0 313.0,216" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="292" y="225" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">C</text>
+<rect x="350" y="209" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M357,240.0 Q381.0,240.0 405,240.0" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M357,240.0 Q381.0,240.0 381.0,216" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M357,240.0 Q381.0,240.0 381.0,264" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M405,240.0 Q381.0,240.0 381.0,216" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M405,240.0 Q381.0,240.0 381.0,264" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M381.0,216 Q381.0,240.0 381.0,264" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="360" y="225" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">T</text>
+<rect x="418" y="209" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M425,240.0 Q449.0,240.0 449.0,216" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="428" y="225" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">D</text>
+<path d="M282,172.0 Q313.0,172.0 313.0,141 L313.0,135 Q313.0,104.0 344,104.0 L350,104.0 Q381.0,104.0 412,104.0 L418,104.0 Q449.0,104.0 449.0,135 L449.0,141 Q449.0,172.0 480,172.0" fill="none" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="381" y="36" font-size="16" fill="#1a2230" text-anchor="middle" font-weight="700">Level 1</text>
+<text x="381" y="58" font-size="13.5" fill="#566074" text-anchor="middle">T’s grid: each tile is a room</text>
+<text x="381" y="298" font-size="14.5" fill="#1a2230" text-anchor="middle" font-weight="700">left to right: 26 steps</text>
+<rect x="560" y="73" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M615,104.0 Q591.0,104.0 591.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="570" y="89" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">A</text>
+<rect x="628" y="73" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M635,104.0 Q659.0,104.0 683,104.0" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M635,104.0 Q659.0,104.0 659.0,80" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M635,104.0 Q659.0,104.0 659.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M683,104.0 Q659.0,104.0 659.0,80" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M683,104.0 Q659.0,104.0 659.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M659.0,80 Q659.0,104.0 659.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="638" y="89" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">T</text>
+<rect x="696" y="73" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M703,104.0 Q727.0,104.0 727.0,128" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="706" y="89" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">B</text>
+<rect x="560" y="141" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M567,172.0 Q591.0,172.0 615,172.0" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M567,172.0 Q591.0,172.0 591.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M567,172.0 Q591.0,172.0 591.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M615,172.0 Q591.0,172.0 591.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M615,172.0 Q591.0,172.0 591.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M591.0,148 Q591.0,172.0 591.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="570" y="157" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">T</text>
+<rect x="628" y="141" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M635,172.0 Q659.0,172.0 659.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="638" y="157" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">D</text>
+<rect x="696" y="141" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M703,172.0 Q727.0,172.0 751,172.0" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M703,172.0 Q727.0,172.0 727.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M703,172.0 Q727.0,172.0 727.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M751,172.0 Q727.0,172.0 727.0,148" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M751,172.0 Q727.0,172.0 727.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M727.0,148 Q727.0,172.0 727.0,196" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="706" y="157" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">T</text>
+<rect x="560" y="209" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M615,240.0 Q591.0,240.0 591.0,216" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="570" y="225" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">C</text>
+<rect x="628" y="209" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M635,240.0 Q659.0,240.0 683,240.0" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M635,240.0 Q659.0,240.0 659.0,216" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M635,240.0 Q659.0,240.0 659.0,264" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M683,240.0 Q659.0,240.0 659.0,216" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M683,240.0 Q659.0,240.0 659.0,264" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<path d="M659.0,216 Q659.0,240.0 659.0,264" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="638" y="225" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">T</text>
+<rect x="696" y="209" width="62" height="62" rx="7" fill="#fff" stroke="#c3cad6"/>
+<path d="M703,240.0 Q727.0,240.0 727.0,216" fill="none" stroke="#98a1b2" stroke-width="1.6"/>
+<text x="706" y="225" font-size="13" fill="#1a2230" text-anchor="middle" font-weight="700">D</text>
+<path d="M560,172.0 Q591.0,172.0 591.0,203 L591.0,209 Q591.0,240.0 622,240.0 L628,240.0 Q659.0,240.0 690,240.0 L696,240.0 Q727.0,240.0 727.0,209 L727.0,203 Q727.0,172.0 758,172.0" fill="none" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="659" y="36" font-size="16" fill="#1a2230" text-anchor="middle" font-weight="700">Level 2</text>
+<text x="659" y="58" font-size="13.5" fill="#566074" text-anchor="middle">T’s grid: each tile is a level 1 block</text>
+<text x="659" y="298" font-size="14.5" fill="#1a2230" text-anchor="middle" font-weight="700">left to right: 94 steps</text>
+<path d="M214,172 h50 m-9,-7 l9,7 l-9,7" fill="none" stroke="#566074" stroke-width="2.5"/>
+<text x="240" y="152" font-size="12.5" fill="#566074" text-anchor="middle">shrinks</text>
+<text x="240" y="198" font-size="12.5" fill="#566074" text-anchor="middle">to a tile</text>
+<path d="M492,172 h50 m-9,-7 l9,7 l-9,7" fill="none" stroke="#566074" stroke-width="2.5"/>
+<text x="518" y="152" font-size="12.5" fill="#566074" text-anchor="middle">shrinks</text>
+<text x="518" y="198" font-size="12.5" fill="#566074" text-anchor="middle">to a tile</text>
+</svg>
